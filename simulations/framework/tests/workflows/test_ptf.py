@@ -18,6 +18,7 @@ default test suite, validated separately.
 """
 from __future__ import annotations
 
+import importlib
 import sys
 from pathlib import Path
 
@@ -224,6 +225,57 @@ def test_perspectives_panel_guard_flags_high_rate():
     assert tight['n_unreliable'] >= 1, "tight f_max should flag the high-|f| painter"
     assert tight['reliable'].sum() >= 1, "tight f_max flagged everyone"
     assert tight['sigma_log_alpha_reliable'] != tight['sigma_log_alpha_all']
+
+
+def test_perspectives_panel_drops_a_site_that_stands_still():
+    """The start (I + 0.4·(Z_0 − Z_2))/8 is odd under the chain's mirror up to its identity part,
+    so the clean purity of the middle site stands at ½ and every α fits it alike. Where the fit
+    stops is left to rounding: at some of these defects it gives f_guard = 2f, which 'standing'
+    sees, at others an f_guard nearer to f, which it does not."""
+    N = 3
+    chain = fw.ChainSystem(N=N, gamma_0=0.05, J=1.0, H_type='xy')
+    z = np.array([1.0, -1.0])
+    z0, z2 = np.kron(z, np.ones(4)), np.kron(np.ones(4), z)
+    rho_0 = np.diag((1 + 0.4 * (z0 - z2)) / 8).astype(complex)
+    for delta_J in np.linspace(0.1, 0.24, 15):
+        panel = fw.perspectives_panel(chain, rho_0, defect_bond=0,
+                                      delta_J=delta_J, guard_delta_J=delta_J / 2, n_t=200)
+        assert panel['moving'].tolist() == [True, False, True]
+        assert panel['reliable'].tolist() == [True, False, True]
+
+
+def test_perspectives_panel_drops_an_alpha_that_stays(monkeypatch):
+    """An α that stays at the end of its range for the whole defect and for half of it is not
+    a reading, though 'sane' and 'linear' pass it. Here the first site's α is set to 0.1 by
+    hand, and the second's to 1.02: that one stays as well, but within ¼ in f, and is kept."""
+    workflow = importlib.import_module('framework.workflows.ptf')
+    fit = workflow.ptf_alpha_fit
+
+    def two_sites_stay(*args, **kwargs):
+        out = fit(*args, **kwargs)
+        out['alphas'] = np.array([0.1, 1.02, *out['alphas'][2:]])
+        return out
+
+    monkeypatch.setattr(workflow, 'ptf_alpha_fit', two_sites_stay)
+    chain = fw.ChainSystem(N=3, gamma_0=0.05, J=1.0, H_type='xy')
+    panel = workflow.perspectives_panel(chain, _bonding_mode_state(3), 0,
+                                        delta_J=0.2, guard_delta_J=0.1, n_t=200)
+    assert panel['moving'][0] and panel['sane'][0] and panel['linear'][0]
+    assert panel['standing'].tolist() == [True, False, False]
+    assert panel['reliable'].tolist()[:2] == [False, True]
+
+
+def test_perspectives_panel_reads_a_weak_probe_as_a_strong_one():
+    """α does not know how strongly the start is polarized: 0.001 on site 0 moves the clean
+    purities by less than 1e-6 and gives the α of 0.4."""
+    chain = fw.ChainSystem(N=3, gamma_0=0.05, J=1.0, H_type='xy')
+    z0 = np.kron(np.array([1.0, -1.0]), np.ones(4))
+    strong, weak = (fw.perspectives_panel(chain, np.diag((1 + p * z0) / 8).astype(complex), 0,
+                                          delta_J=0.02, guard_delta_J=0.01, n_t=200)
+                    for p in (0.4, 0.001))
+    assert np.ptp(weak['_fit']['P_A'], axis=1).max() < 1e-6
+    assert weak['reliable'].all() and strong['reliable'].all()
+    np.testing.assert_allclose(weak['alphas'], strong['alphas'], atol=1e-5)
 
 
 def test_perspectives_panel_requires_xy():

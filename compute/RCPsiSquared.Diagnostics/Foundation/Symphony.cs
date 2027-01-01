@@ -787,7 +787,8 @@ public sealed class Symphony : IInspectable
 ///   <item><b>painters</b> — per-site purity P_i(t) of the defected run is a time-rescaling of the
 ///         clean run, P_B(i, t) ≈ P_A(i, α_i·t); α_i is fitted per site (bounded [0.1, 10], L2 over
 ///         the grid, P_A cubic-interpolated). f_i = (α_i − 1)/δJ at δJ and at the guard δJ/2; sites
-///         where the two disagree (or whose α is not of sane magnitude) are unreliable and excluded.</item>
+///         where the two disagree, whose clean purity does not move, whose α stays while δJ is halved, or
+///         whose α is not of sane magnitude are unreliable and excluded (<see cref="IsReliable"/>).</item>
 ///   <item><b>closure</b> — Σ_i ln α_i over the reliable sites; ≈ 0 within about ±0.05 for the canonical
 ///         XY/Z-dephasing protocol at N = 7, γ₀ = 0.05 with |δJ|≤0.1 on the end bond and the starts (|vac⟩ + |ψ_k⟩)/√2, k = 1 to 3 (EQ-014, an
 ///         empirical regularity, NOT a per-site intrinsic clock); at N = 5 and 6 k = 1 reaches 0.09, and at
@@ -813,7 +814,31 @@ public sealed class PaintersMovement : IInspectable
 
     // Guard / reliability thresholds, ported from perspectives_panel.
     private const double AlphaLo = 0.1, AlphaHi = 10.0;
-    internal const double FMax = 10.0, ConsistencyTol = 0.5, FFloor = 0.5;
+    private const double FMax = 10.0, ConsistencyTol = 0.5, FFloor = 0.5;
+
+    /// <summary>A clean purity that moves by no more than this is taken to stand still. Rounding moved standing purities by
+    /// up to 6e-14 at N ≤ 5, and by 4e-10 at an exceptional point, where this does not see them. From ψ₁, at
+    /// 3 ≤ N ≤ 12 and γ ≤ J, every site moves by 9e-6 or more. A probe of polarization 1e-5, or γ = 10·J at N = 11, moves sites by less than the floor, and those are
+    /// refused though they have an α.</summary>
+    private const double StillTol = 1e-10;
+
+    /// <summary>The painters' check whether a site's α can be used, from its clean purity and from f = (α − 1)/δJ at
+    /// δJ and at the guard δJ/2. Four questions. Moving: does the clean purity move at all? If it does not, every α
+    /// fits alike and the fit stops where rounding leaves it. Sane: |f| ≤ 10. Linear: the two f agree within
+    /// ½·(|f_guard| + ½). Not standing: α − 1 at δJ/2 lies nearer to half of α − 1 at δJ, where a straight line puts
+    /// it, than to all of it; an α that stays has f_guard = 2f, and the linear test passes that. Two f within ¼ of
+    /// each other are never called standing, so an α that stays within δJ/4 of 1 is kept. An α at the end of its
+    /// range is not asked for, and can be kept when the fit at δJ/2 does not end there.</summary>
+    internal static bool IsReliable(double[] cleanPurity, double f, double fGuard)
+    {
+        double atHalf = fGuard / 2.0;   // α − 1 at δJ/2, in units of δJ, where f is α − 1 at δJ
+        bool moving = cleanPurity.Max() - cleanPurity.Min() > StillTol;
+        bool sane = Math.Abs(f) <= FMax;
+        bool linear = Math.Abs(f - fGuard) <= ConsistencyTol * (Math.Abs(fGuard) + FFloor);
+        bool standing = Math.Abs(atHalf - f) < Math.Abs(atHalf - f / 2.0)
+                     && Math.Abs(f - fGuard) > ConsistencyTol * FFloor;
+        return moving && sane && linear && !standing;
+    }
 
     public Symphony Parent { get; }
     public int Bond { get; }
@@ -838,7 +863,7 @@ public sealed class PaintersMovement : IInspectable
     private double[]? _alpha;      // per-site α_i at δJ
     private double[]? _f;          // per-site f_i = (α−1)/δJ at δJ
     private double[]? _fGuard;     // per-site f_i at the guard δJ/2
-    private bool[]? _reliable;     // per-site reliability flag (sane & linear)
+    private bool[]? _reliable;     // per-site reliability flag (IsReliable)
     private double _closureSum;    // Σ ln α over reliable sites (NaN if none)
     private double _closureAll;    // Σ ln α over all sites
     private double _chiralDev;     // max site-wise |P_i(t;K₁ψ) − P_i(t;ψ)| on the defected run
@@ -994,9 +1019,7 @@ public sealed class PaintersMovement : IInspectable
         {
             _f[i] = (_alpha[i] - 1.0) / DeltaJ;
             _fGuard[i] = (alphaGuard[i] - 1.0) / (DeltaJ / 2.0);
-            bool sane = Math.Abs(_f[i]) <= FMax;
-            bool linear = Math.Abs(_f[i] - _fGuard[i]) <= ConsistencyTol * (Math.Abs(_fGuard[i]) + FFloor);
-            _reliable[i] = sane && linear;
+            _reliable[i] = IsReliable(_pA[i], _f[i], _fGuard[i]);
         }
 
         double sumReliable = 0.0; int nReliable = 0;
@@ -1332,7 +1355,7 @@ public sealed class PaintersMovement : IInspectable
         int nReliable = _reliable!.Count(r => r);
         return new InspectableNode("lens: painters",
             summary: $"per-site time-rescaling α_i: P_B(i, t) ≈ P_A(i, α_i·t); {nReliable}/{_n} sites reliable " +
-                     $"(sane |f|≤{FMax.ToString("0", Inv)} and linear across δJ vs δJ/2).",
+                     $"(clean purity moving, |f|≤{FMax.ToString("0", Inv)}, and α following δJ when it is halved).",
             children: children);
     }
 

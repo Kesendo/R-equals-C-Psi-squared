@@ -25,8 +25,8 @@ Compare mode = survivor (p,p) vs band edge (0,1), plus the canonical bonding psi
 
 GATES: Stage 0 (overlap) -- the dominant non-stationary mode of rho_0 in L's eigenbasis must be the
 intended mode (its Re lambda), else vacuous. Stage 1 (prediction) -- closure OUT for the survivor,
-IN for the band edge. The closure is over RELIABLE sites only (Symphony's guard: |f=(alpha-1)/dJ| <= 10
-+ linearity across dJ/2); a survivor standing-wave NODE site (flat P_i(t), ill-conditioned alpha-fit)
+IN for the band edge. The closure is over RELIABLE sites only (|f=(alpha-1)/dJ| <= 10 and f
+within 0.5 of its value at dJ/2); a survivor standing-wave NODE site (flat P_i(t), ill-conditioned alpha-fit)
 is correctly dropped -- that is the right criterion, not a loosening.
 """
 import sys
@@ -195,7 +195,7 @@ def main():
             a1 = np.array([fit_alpha(PA[i], PB[i], tg) for i in range(N)])
             a2 = np.array([fit_alpha(PA[i], PB2[i], tg) for i in range(N)])
             f1, f2 = (a1 - 1) / dJ, (a2 - 1) / (dJ / 2)
-            rel = (np.abs(f1) <= 10.0) & (np.abs(f1 - f2) <= 0.5)   # Symphony reliability guard
+            rel = (np.abs(f1) <= 10.0) & (np.abs(f1 - f2) <= 0.5)   # reliability guard
             clo = float(np.sum(np.log(np.maximum(a1[rel], 1e-12)))) if rel.any() else float("nan")
             # REVIEW fix (math lens): sign-coherence of the reliable per-site f. coh~1 = all one sign
             # (a genuine global RATE shift); coh~0 = sign-mixed (a mere redistribution, which ALSO breaks

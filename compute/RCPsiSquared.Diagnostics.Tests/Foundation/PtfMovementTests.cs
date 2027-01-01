@@ -50,6 +50,35 @@ public class PtfMovementTests
         Assert.Equal(-0.0671, m.ClosureSum, 3);
     }
 
+    /// <summary>The check on bare numbers, for a clean purity that moves. An α that stands still gives f_guard = 2f and is refused,
+    /// an α − 1 that halves with δJ gives f_guard = f; the boundary is half way, f_guard = 1.5·f. Two f within ¼ of
+    /// each other are never refused as standing. The last two rows are refused as not sane and not linear.</summary>
+    [Theory]
+    [InlineData(-8.8, -17.6, false)]
+    [InlineData(6.0, 12.0, false)]
+    [InlineData(1.0, 2.0, false)]
+    [InlineData(-4.0, -6.1, false)]
+    [InlineData(-4.0, -5.9, true)]
+    [InlineData(-8.8, -8.8, true)]
+    [InlineData(6.0, 4.4, true)]
+    [InlineData(-0.1, 0.1, true)]
+    [InlineData(0.1, 0.2, true)]
+    [InlineData(0.0, 0.0, true)]
+    [InlineData(11.0, 11.0, false)]
+    [InlineData(6.0, 2.0, false)]
+    public void AStandingAlphaIsNotReliable(double f, double fGuard, bool reliable) =>
+        Assert.Equal(reliable, PaintersMovement.IsReliable(new[] { 1.0, 0.8, 0.6 }, f, fGuard));
+
+    /// <summary>A clean purity that stands still has no α: the same two f that pass for a moving one are refused,
+    /// with rounding on the curve as well.</summary>
+    [Fact]
+    public void AStandingCleanPurityIsNotReliable()
+    {
+        Assert.True(PaintersMovement.IsReliable(new[] { 0.5, 0.5, 0.5001 }, 0.7, 0.7));
+        Assert.False(PaintersMovement.IsReliable(new[] { 0.5, 0.5, 0.5 }, 0.7, 0.7));
+        Assert.False(PaintersMovement.IsReliable(new[] { 0.58, 0.58 + 5e-14, 0.58 }, 0.7, 0.7));
+    }
+
     [Fact]
     public void StateClass_PerSiteGuardDoesNotRefuseBellPair()
     {

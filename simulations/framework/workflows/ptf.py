@@ -28,6 +28,10 @@ from ._propagation import propagation_setup as _propagation_setup, per_site_bloc
 
 _ALPHA_BOUNDS = (0.1, 10.0)
 _BOUNDARY_TOL = 1e-3
+_STILL_TOL = 1e-10  # a clean purity moving by no more is taken to stand still. Rounding moved standing
+                    # purities by up to 6e-14 at N <= 5, and by 4e-10 at an exceptional point of L,
+                    # where this does not see them. A probe of polarization 1e-5 moves its sites by
+                    # less than this and loses them.
 _ALPHA_SEED_GRID = 512  # coarse grid to locate the global basin before local refine
 
 
@@ -257,11 +261,13 @@ def perspectives_panel(chain, rho_0, defect_bond, delta_J=0.02, guard_delta_J=0.
     2. The per-perspective field alpha_i, how each site feels the event (a J-defect on
        `defect_bond`), from `ptf_alpha_fit`. A genuine perturbative rescaling has
        (alpha_i - 1) proportional to delta_J, so f_i = (alpha_i - 1)/delta_J should be
-       (a) of sane magnitude and (b) stable across two small delta_J. Sites that fail
-       either test (a featureless / plateaued trajectory, e.g. one far from the defect,
-       fits a confident but meaningless huge alpha at low RMSE; see the (a)-lesson in
-       the_dial_at_many_body and PTF) are flagged unreliable and excluded from the
-       closure Sigma ln(alpha).
+       (a) of sane magnitude and (b) stable across two small delta_J. (c) alpha_i - 1 should
+       shrink with delta_J: an alpha that stays passes (b) when guard_delta_J is half of
+       delta_J or closer to it. And (d) the clean purity has to move: where it stands still
+       every alpha fits alike. Sites that fail one of the tests (a featureless / plateaued
+       trajectory, e.g. one far from the defect, fits a confident but meaningless huge
+       alpha at low RMSE; see the (a)-lesson in the_dial_at_many_body and PTF) are flagged
+       unreliable and excluded from the closure Sigma ln(alpha).
 
     HONEST SCOPE: alpha_i is per-(site, observable = purity, state, event); it is NOT an
     intrinsic per-site clock (the "site-local time" reading PERSPECTIVAL_TIME_FIELD
@@ -277,14 +283,18 @@ def perspectives_panel(chain, rho_0, defect_bond, delta_J=0.02, guard_delta_J=0.
         guard_delta_J: the second, smaller delta_J used only for the identifiability guard.
         f_max: a site is "sane" iff |f_i| = |alpha_i - 1|/delta_J <= f_max.
         consistency_tol: a site is "linear" iff |f_i - f_guard_i| <= consistency_tol*(|f_guard_i| + f_floor).
-        f_floor: floor in the linearity test so alpha approx 1 (no rescaling) is not mis-flagged.
+        f_floor: floor in the linear and the standing test so alpha approx 1 (no rescaling) is not mis-flagged.
         t_max, n_t: trajectory horizon and sampling (passed to ptf_alpha_fit).
 
     Returns dict:
         'clock': {stopped, gap, tau, omega_mem, theta_mem_deg} - the global clock.
         'alphas': per-site alpha_i at delta_J.
         'f', 'f_guard': per-site f_i at delta_J and guard_delta_J.
-        'sane', 'linear', 'reliable': per-site booleans (reliable = sane & linear).
+        'moving', 'sane', 'linear', 'standing', 'reliable': per-site booleans
+            (reliable = moving & sane & linear & not standing); a site is 'moving' iff its clean
+            purity is, and 'standing' iff alpha_i - 1 at guard_delta_J lies nearer to alpha_i - 1
+            at delta_J than to guard_delta_J/delta_J of it and the two f differ by more than
+            consistency_tol*f_floor.
         'sigma_log_alpha_reliable': Sigma ln(alpha) over reliable sites (nan if none).
         'sigma_log_alpha_all': Sigma ln(alpha) over all sites.
         'n_unreliable': count of filtered sites.
@@ -303,9 +313,13 @@ def perspectives_panel(chain, rho_0, defect_bond, delta_J=0.02, guard_delta_J=0.
     alphas = np.asarray(out['alphas'])
     f = (alphas - 1.0) / delta_J
     f_guard = (np.asarray(out_guard['alphas']) - 1.0) / guard_delta_J
+    moving = np.ptp(out['P_A'], axis=1) > _STILL_TOL
     sane = np.abs(f) <= f_max
     linear = np.abs(f - f_guard) <= consistency_tol * (np.abs(f_guard) + f_floor)
-    reliable = sane & linear
+    shift, shift_guard = f * delta_J, f_guard * guard_delta_J          # alpha - 1 at the two defects
+    standing = ((np.abs(shift_guard - shift) < np.abs(shift_guard - shift * guard_delta_J / delta_J))
+                & (np.abs(f - f_guard) > consistency_tol * f_floor))
+    reliable = moving & sane & linear & ~standing
 
     log_a = np.log(np.clip(alphas, 1e-30, None))
     sigma_reliable = float(np.sum(log_a[reliable])) if reliable.any() else float('nan')
@@ -315,8 +329,10 @@ def perspectives_panel(chain, rho_0, defect_bond, delta_J=0.02, guard_delta_J=0.
         'alphas': alphas,
         'f': f,
         'f_guard': f_guard,
+        'moving': moving,
         'sane': sane,
         'linear': linear,
+        'standing': standing,
         'reliable': reliable,
         'sigma_log_alpha_reliable': sigma_reliable,
         'sigma_log_alpha_all': float(np.sum(log_a)),

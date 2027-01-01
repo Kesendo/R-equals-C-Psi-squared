@@ -34,4 +34,17 @@ public class StoneSurvivorClosureWitnessTests
         Assert.Equal(n, w.BandEdge.Members);            // ... for every one of the N band modes tied at -2 gamma
         Assert.False(w.BandEdge.IsRateShift);
     }
+
+    /// <summary>A node site of N = 5 is not counted at δJ = 0.1 either, and both readings go on from where they are at
+    /// δJ = 0.05. Each node counted would add ln 0.12 ≈ −2.1 to its mode's sum.</summary>
+    [Fact]
+    public void Node_site_stays_out_at_a_large_defect()
+    {
+        StoneSurvivorClosureWitness small = new(5, deltaJ: 0.05), large = new(5, deltaJ: 0.1);
+        Assert.Equal(4, large.Survivor.Reliable);
+        Assert.True(large.Survivor.IsRateShift);
+        Assert.InRange(large.Survivor.Closure / small.Survivor.Closure, 1.8, 2.0);
+        Assert.True(large.BandEdge.InWindow);
+        Assert.InRange(large.BandEdge.Closure / small.BandEdge.Closure, 1.8, 2.1);
+    }
 }

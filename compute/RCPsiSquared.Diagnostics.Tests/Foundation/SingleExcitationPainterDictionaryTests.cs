@@ -43,9 +43,8 @@ public class SingleExcitationPainterDictionaryTests
 
     /// <summary>The premise of the chain-mirror identity: the reliability flags are mirror-consistent exactly,
     /// and on the reliable sites the letter of bond N − 2 − b is R applied to the letter of bond b to two
-    /// stopping widths (on a rejected site the misfit is flat and rounding moves its minimiser, which is why
-    /// the painters reject it). At even N the centre bond is its own mirror, so its letter is mirror-even to the
-    /// same bound.</summary>
+    /// stopping widths. The rejected sites fit best at an α far from 1, with |f| above 40, and are left out. At
+    /// even N the centre bond is its own mirror, so its letter is mirror-even to the same bound.</summary>
     [Theory]
     [InlineData(6)]
     [InlineData(7)]
@@ -369,6 +368,19 @@ public class SingleExcitationPainterDictionaryTests
         for (int a = 0; a < n - 1; a++)
             for (int b = a + 1; b < n - 1; b++) worst = Math.Min(worst, SingleExcitationPainterDictionary.Cos(f[a], f[b]));
         Assert.True(Math.Abs(worst - expected) < 5e-5, $"N={n}: {worst:F5}");
+    }
+
+    /// <summary>At N = 6, γ = 0.05 and δJ = 0.2 the fit of some sites stops at the lower end of its range, α = 0.1, and
+    /// at δJ/2 close to it as well. Such an α stays while δJ is halved, and none of these sites is counted.</summary>
+    [Fact]
+    public void AnAlphaThatStaysAtTheEndOfItsRange_IsNotCounted_N6()
+    {
+        const double dJ = 0.2;
+        var d = new SingleExcitationPainterDictionary(6, deltaJ: dJ);
+        var atEnd = (from b in Enumerable.Range(0, 5) from i in Enumerable.Range(0, 6)
+                     where Math.Abs(1 + dJ * d.F[b][i] - 0.1) < 1e-3 select (b, i)).ToArray();
+        Assert.NotEmpty(atEnd);
+        Assert.All(atEnd, c => Assert.False(d.Reliable[c.b][c.i], $"bond {c.b} site {c.i}"));
     }
 
     /// <summary>How far the letters stay linear goes with δJ/γ and not with δJ/J. The time step is held at 1/3, so the

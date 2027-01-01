@@ -44,16 +44,15 @@ public readonly record struct ModeClosure(
 /// dominated but POLARIZED state holds); Sum ln alpha != 0 certifies a rate shift only via the
 /// SIGN-COHERENCE of the reliable per-site f (asserted: <see cref="ModeClosure.IsRateShift"/>); the
 /// magnitude is scaling + sign, not quantitative. The standing-wave NODE site (odd N) drops out of the
-/// reliable set (|f|>10), exactly as Symphony's guard intends, as long as δJ is
-/// small enough: the node's purity stands at ½, every α fits it alike, and the search stops near the lower end of its
-/// range whatever δJ is, so |f| falls as 1/δJ. At N = 5, Q = 1.5 and δJ = 0.1 the node is counted and both readings
-/// come out wrong.</para></summary>
+/// reliable set (<see cref="PaintersMovement.IsReliable"/>): its clean purity stands at ½, and every α fits it
+/// alike. At N = 5 and Q = 1.5 both readings hold from about δJ = 0.014 to 0.1; below that the interior mode's sum, which
+/// grows with δJ, is still inside the window. At Q = 3 the band edge's own sum, sign-mixed, is outside at
+/// δJ = 0.08.</para></summary>
 public sealed class StoneSurvivorClosureWitness : IInspectable
 {
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
     private const double Qh = 0.5;             // H = Qh*(XX+YY) (the carbon J=1 convention; ChainSystem J=2*Qh)
     private const double ClosureWindow = 0.05; // EQ-014 (= PaintersMovement.ClosureWindow)
-    private const double FMax = 10.0, ConsistencyTol = 0.5, FFloor = 0.5;  // = PaintersMovement reliability guard
     private const double KernelTol = 1e-7;
 
     public int N { get; }
@@ -160,16 +159,15 @@ public sealed class StoneSurvivorClosureWitness : IInspectable
             alphaGuard[i] = PaintersMovement.FitAlpha(tGrid, pA[i], pGuard[i]);
         }
 
-        // 6. the reliability guard + closure + sign-coherence (PaintersMovement's formula; the standing-wave
-        //    NODE site is ill-conditioned -> |f| large -> drops out; coh = |sum f|/sum|f| over reliable).
+        // 6. the reliability guard + closure + sign-coherence (PaintersMovement.IsReliable; the standing-wave
+        //    NODE site has no alpha of its own -> drops out; coh = |sum f|/sum|f| over reliable).
         double sumLn = 0.0, sumF = 0.0, sumAbsF = 0.0;
         int nrel = 0;
         for (int i = 0; i < N; i++)
         {
             double f = (alpha[i] - 1.0) / DeltaJ;
             double fGuard = (alphaGuard[i] - 1.0) / (DeltaJ / 2.0);
-            bool reliable = Math.Abs(f) <= FMax && Math.Abs(f - fGuard) <= ConsistencyTol * (Math.Abs(fGuard) + FFloor);
-            if (reliable) { sumLn += Math.Log(Math.Max(alpha[i], 1e-30)); sumF += f; sumAbsF += Math.Abs(f); nrel++; }
+            if (PaintersMovement.IsReliable(pA[i], f, fGuard)) { sumLn += Math.Log(Math.Max(alpha[i], 1e-30)); sumF += f; sumAbsF += Math.Abs(f); nrel++; }
         }
         double closure = nrel > 0 ? sumLn : double.NaN;
         double coh = sumAbsF > 0 ? Math.Abs(sumF) / sumAbsF : double.NaN;

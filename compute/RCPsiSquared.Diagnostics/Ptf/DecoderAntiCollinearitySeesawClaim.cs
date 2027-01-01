@@ -20,8 +20,8 @@ namespace RCPsiSquared.Diagnostics.Ptf;
 /// reliable sites to two stopping widths (|F_{N−2−b} − R·F_b| ≤ 2·1e-7/δJ = 1e-5). In the bare mode basis the mirror-odd share is
 /// the even-k mode weight, so 1 − 2w is the parent's Σ(−1)^{k−1}·w_k read on the painted dictionary.</para>
 ///
-/// <para>The reading, over the sites reliable for every bond (the painters' rule: |f| ≤ 10 and the guard at
-/// δJ/2 agreeing; a mirror-symmetric mask, so w and the identity are taken over it): the worst signed cos is
+/// <para>The reading, over the sites reliable for every bond (the painters' check,
+/// <see cref="Foundation.PaintersMovement.IsReliable"/>; a mirror-symmetric mask, so w and the identity are taken over it): the worst signed cos is
 /// −0.976, −0.541, −0.965, −0.962, −0.940, −0.927, −0.992, −0.950, −0.914, −0.961 at N = 3..12. The worst pair
 /// is a chain-mirror pair at N = 3, 6, 9, 11, 12 and a pair across the centre (a &lt; (N − 2)/2 &lt; b, not a
 /// mirror pair) at N = 5, 7, 8, 10; at N = 5 that is (0,2) and (1,3), the pair the decoder demo plants

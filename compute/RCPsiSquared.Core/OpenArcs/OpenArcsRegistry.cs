@@ -2828,8 +2828,8 @@ public static class OpenArcsRegistry
                 "asymmetric redistribution also breaks it); certified only via the SIGN-COHERENCE of the reliable " +
                 "f (asserted, coh>0.8). (iii) magnitude is SCALING + SIGN, not quantitative (measured/predicted " +
                 "drifts ~2.5x toward the handover as biorth->0.28). (iv) psi_1 is a fast multi-mode BASELINE " +
-                "(dom Re~-1.7), not a band-edge contrast. The standing-wave NODE site (odd N) is correctly " +
-                "dropped by the |f|<=10 + linearity guard (proven structural). DONE 2026-06-19: the canonical C# " +
+                "(dom Re~-1.7), not a band-edge contrast. The standing-wave NODE site (odd N) is " +
+                "dropped by the painters' check: its clean purity does not move, so it has no alpha. DONE 2026-06-19: the canonical C# " +
                 "witness landed -- StoneSurvivorClosureWitness (inspect --root stone) drives the STRICT Symphony " +
                 "FitAlpha on the I/d+eps*Herm(mode) probe and reproduces the python gate bit-for-bit (survivor +0.162 " +
                 "OUT/coh=1.0, band edge +0.006 IN), + the typed StoneSurvivorClosureClaim (Tier1Candidate, parents " +
