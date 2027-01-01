@@ -24,13 +24,13 @@ namespace RCPsiSquared.Diagnostics.Foundation;
 /// <para>How large a change it reads goes with the light. The painters watch for t ∈ [0, 1/γ], and from ψ₁
 /// without the vacuum, the start used here, α − 1 leaves its straight line at a ratio of δJ to γ, not of δJ to J,
 /// as long as γ is well below J. At N = 3 and 5, in light of 0.05·J and weaker and with the beats resolved in time,
-/// the letter of a bond is off by about a tenth or less at |δJ| = 0.3·γ and by more than half at 2·γ; N = 4 holds longer.
+/// the letter of a bond is off by about a tenth or less at |δJ| = 0.3·γ and by more than half at 2·γ.
 /// At γ = 0.05·J that is 0.015·J and 0.1·J.</para>
 ///
 /// <para>What comes back, at J = 1, δJ_cal = 0.02 and γ from 0.05 to 0.2: up to |δJ| = 0.3·γ the true bond wins or is
 /// the runner-up of a reading flagged ambiguous, and where it wins its strength is right within about a fifth. Past that
 /// a wrong bond can win without a flag, as at N = 3 and γ = 0.1 for a bond weakened by 0.4·γ. Weaker light is not
-/// covered: there δJ_cal is itself large against γ.</para>
+/// covered.</para>
 ///
 /// <para>Honest scope (inherited from the painters): the canonical PTF protocol — XY chain, bonding-mode
 /// carrier, Z-dephasing — and N in 3..5 (location needs an interior bond; the dense d²×d²

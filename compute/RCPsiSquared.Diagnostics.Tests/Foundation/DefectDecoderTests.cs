@@ -75,7 +75,7 @@ public class DefectDecoderTests
     [Fact]
     public void N4_WindowEdge_BondStillExact_StrengthMayDrift()
     {
-        // (0, +0.04) sits at the edge of the linear window: the spec's table shows the bond is still
+        // (0, +0.04), 0.8·γ, sits at the edge of the linear window of N = 4: the spec's table shows the bond is still
         // identified exactly but the strength error climbs to ~17% (the dictionary is linear, the true
         // response has curvature). Assert the bond only; document why the strength is not pinned here.
         var dec = Calib(4);
@@ -230,7 +230,7 @@ public class DefectDecoderTests
 
     /// <summary>The reach in the units it belongs to: planted at ±0.1·γ and ±0.3·γ, the true bond wins or is the
     /// runner-up of a reading flagged ambiguous, and where it wins its strength is within 12 % at N = 3 and 4 and
-    /// within a fifth at N = 5, whose worst light is γ = 0.12.</summary>
+    /// within about a fifth at N = 5, whose worst light is γ = 0.12 (0.199 there).</summary>
     [Theory]
     [InlineData(3, 0.05)]
     [InlineData(3, 0.1)]
@@ -249,7 +249,7 @@ public class DefectDecoderTests
                 Assert.True(r.Bond == b || (r.IsAmbiguous && r.RunnerUpBond == b),
                     $"N={n} γ={gamma} bond {b} at {x}·γ: read {r.Bond}, runner-up {r.RunnerUpBond}, ambiguous {r.IsAmbiguous}");
                 if (r.Bond == b)
-                    Assert.True(Math.Abs(r.DeltaJ / (x * gamma) - 1) < (n < 5 ? 0.12 : 0.2), $"N={n} γ={gamma} bond {b} at {x}·γ: strength {r.DeltaJ}");
+                    Assert.True(Math.Abs(r.DeltaJ / (x * gamma) - 1) < (n < 5 ? 0.12 : 0.22), $"N={n} γ={gamma} bond {b} at {x}·γ: strength {r.DeltaJ}");
             }
     }
 
