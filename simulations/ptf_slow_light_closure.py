@@ -232,8 +232,8 @@ def check_tempo():
                 extra = spacing(N, k) == 4 and (N + 1) % 12 == 0
                 assert met == ([(N + 1) // 2] if extra else []), (N, k, met)
                 diagonal = 2 * psi[:-1] * psi[1:]              # V_mm, one row for each bond
-                for _, pairs, _, _ in beats(N, k):             # one frequency, one tempo, outside that case
-                    assert extra or np.ptp([diagonal[:, a] - diagonal[:, b] for a, b in pairs], axis=0).max() < 1e-12
+                apart = [np.ptp([diagonal[:, a] - diagonal[:, b] for a, b in pairs], axis=0).max() for _, pairs, _, _ in beats(N, k)]
+                assert max(apart, default=0) > 1e-3 if extra else max(apart, default=0) < 1e-12    # one frequency, one tempo
     print("   N = 2 to 60: an entry of V that swings with a beat, or two tempos for one frequency, only for d = 4 and N + 1 a multiple of 12")
 
 
@@ -261,6 +261,11 @@ def check_needs():
         size = [np.abs(evolved(N, k, [one_bond(N, b) for b in range(N - 1)], slowly(g), glass=glass).sum(1)).max() for g in (0.01, 0.005)]
         print(f"   N = {N}, ψ_{k}, light {glass}, slowly: largest |Σ_j f_j| over the bonds {size[0]:.4f} at γ = 0.01, {size[1]:.4f} at 0.005")
         assert size[1] < 0.5 * size[0] if glass[0] == 1 else min(size) > 0.3    # goes to zero with γ, or does not
+    bonds = [one_bond(7, b) for b in range(6)]
+    for k in (2, 4):                                          # light that does not come up from zero
+        size = [np.abs(evolved(7, k, bonds, lambda t: g / 2 + slowly(g)(t) / 2).sum(1)).max() for g in (0.01, 0.005)]
+        print(f"   N = 7, ψ_{k}, light from γ/2 slowly to γ: largest |Σ_j f_j| over the bonds {size[0]:.3f} at γ = 0.01, {size[1]:.3f} at 0.005")
+        assert min(size) > 0.2
 
 
 if __name__ == "__main__":

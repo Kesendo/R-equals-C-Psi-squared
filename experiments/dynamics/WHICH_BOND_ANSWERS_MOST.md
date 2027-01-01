@@ -292,9 +292,10 @@ the middle seat answers more to an arrival than the end, 1.59 against 0.95, as t
 N = 6 and 8 the end and the middle bond turn in the same way in both cases. At N = 7, 9 and 12 a rise over one period
 turns them too, at γ₀ = 0.01 and at 0.05; what it leaves of the beat, 3/π² of its size, runs against the swing.
 
-**Other starts.** In weak light without any beats the sum over the seats is zero at every bond for the starts ψ_k whose
-zeros, the two just beyond the ends counted with them, stand two, three or four bonds apart: [the whole canvas in slow
-light](../../docs/proofs/PROOF_PTF_SLOW_LIGHT_CLOSURE.md), with what the beats leave of it in light that is there at once.
+**Other starts.** In weak light without any beats the first orders of ln α, added up over the seats, give zero at every
+bond for the starts ψ_k whose zeros, the two just beyond the ends counted with them, stand two, three or four bonds
+apart: [the whole canvas in slow light](../../docs/proofs/PROOF_PTF_SLOW_LIGHT_CLOSURE.md). The page also says what the
+beats add when the light is there at once.
 
 ## 6. Where it ends
 

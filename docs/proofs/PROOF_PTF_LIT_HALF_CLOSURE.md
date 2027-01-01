@@ -57,7 +57,7 @@ counted with them, stand two, three or four bonds apart.
 
 The places are j = 1, …, N (the painters' page counts its sites from 0). The chain is H = (J/2) Σ_j (X_jX_{j+1} +
 Y_jY_{j+1}) with J = 1. Light is Z-dephasing, γ(t)·(Z_jρZ_j − ρ) on every site. Its rate γ(t) ≥ 0 is the same at every
-place, may change in time and is not zero all through the window. The start is (|vac⟩ + |ψ_k⟩)/√2 with
+place, may change in time and is positive somewhere in the window. The start is (|vac⟩ + |ψ_k⟩)/√2 with
 
     ψ_k(j) = √(2/(N+1)) · sin(πkj/(N+1)),    energy E_k = 2 cos(πk/(N+1)).
 

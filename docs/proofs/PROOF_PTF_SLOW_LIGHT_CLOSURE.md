@@ -7,16 +7,16 @@ rising light goes to this limit is checked at N = 7. That no other wave closes i
 **Script**: [`ptf_slow_light_closure.py`](../../simulations/ptf_slow_light_closure.py)
 
 <!-- STAGE 0 SWEEP RECORD
-The matrix A: docs/ANALYTICAL_FORMULAS.md F143 (index the modes), docs/proofs/PROOF_R90_FROZEN_DIVISOR.md Lemma 5 (index the sites), docs/proofs/PROOF_WEIGHT1_DEGENERACY.md, "The count at p = 1, every N" (its eigenvalues as decay rates), docs/proofs/PROOF_N11_COMPRESSED_DENSITY.md (any rates balanced about the middle)
+The matrix A: docs/ANALYTICAL_FORMULAS.md F143 (index the modes), docs/proofs/PROOF_R90_FROZEN_DIVISOR.md Lemma 5 (index the sites), docs/proofs/PROOF_WEIGHT1_DEGENERACY.md, "The count at p = 1, every N" (its eigenvalues as decay rates), compute/RCPsiSquared.Core/BlockSpectrum/FrozenDivisorClaim.cs (R90 typed), docs/proofs/PROOF_N11_COMPRESSED_DENSITY.md (any rates balanced about the middle)
 Typed: compute/RCPsiSquared.Diagnostics/Foundation/SeedRungGramClaim.cs with SeedRungGramWitness.cs (A for any bonds, not its first order), CompressedDensityLocusClaim.cs, StoneSurvivorClosureClaim.cs (a start without beats whose sum follows a rate); compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs, the survivor's closure
 experiments/dynamics/WHICH_BOND_ANSWERS_MOST.md §5: the slow fall, the beats, swing and tempo of ψ_1 in weak light, the table with later and rising light, the sum over all bonds without beats
-hypotheses/PERSPECTIVAL_TIME_FIELD.md, "The first-order coefficient" and "Open questions" (ψ_4 in light that rises over 3 to 8), simulations/ptf_shifts_and_closure.py; review/EQ014_FINDINGS.md: the sum is no law in light at once
+hypotheses/PERSPECTIVAL_TIME_FIELD.md, "The first-order coefficient" and "Open questions" (ψ_4 in light that rises over 3 to 8), simulations/ptf_shifts_and_closure.py, simulations/framework/workflows/ptf.py (the fit of α); review/EQ014_FINDINGS.md: the sum is no law in light at once
 docs/proofs/PROOF_PTF_LIT_HALF_CLOSURE.md: the same waves, the lit half; docs/proofs/PROOF_PTF_CHIRAL_MIRROR_RATE_LAW.md: ψ_k and its partner have the same sum
-F77 (the sum of the squared heights, two values for the middle wave), review/EMERGING_QUESTIONS.md, EQ-014, "Building block 3" (the change of that sum under a bond, not zero in general; it is zero for these waves)
+F77 (the sum of the squared heights, two values for the middle wave), compute/MirrorWorld/Formulas.cs (its closed forms), review/EMERGING_QUESTIONS.md, EQ-014, "Building block 3" (the change of that sum under a bond, not zero in general; it is zero for these waves)
 docs/proofs/PROOF_DEPHASING_FRONT_RENEWAL.md (F126), compute/MirrorWorld/Renewal.cs: the same block at any strength of light
 docs/CAUGHT_ERRORS.md, entries of 2026-12-31 (beats told as lasting, a rise over 4 told too widely) and 2027-01-01 (free light on the nodes)
 Adjacent: F77 and F143 (the squared heights are the diagonal of its matrix) do not cite each other
-Searched, nothing on a closure without beats: docs/GLOSSARY.md, the rest of the Claim graph in compute/RCPsiSquared.Core/, simulations/framework/ with confirmations.py, the rest of compute/MirrorWorld, recovered/, reflections/
+Searched, nothing on a closure without beats: docs/GLOSSARY.md, the rest of the Claim graph in compute/RCPsiSquared.Core/, the rest of simulations/framework/ with confirmations.py, the rest of compute/MirrorWorld, recovered/, reflections/
 -->
 
 ## What this is about
@@ -42,8 +42,8 @@ a change that adds up to zero: the hurrying and the lingering cancel, group by g
 ## Setting
 
 As on [the page before](PROOF_PTF_LIT_HALF_CLOSURE.md#setting): the uniform XY chain with J = 1, places j = 1, …, N,
-Z-dephasing with the same rate γ(t) at every place, not zero all through the window, the start (|vac⟩ + |ψ_k⟩)/√2, and
-the waves
+Z-dephasing with the same rate γ(t) ≥ 0 at every place, positive somewhere in the window, the start (|vac⟩ + |ψ_k⟩)/√2,
+and the waves
 
     ψ_m(j) = √(2/(N+1)) · sin(πmj/(N+1)),    E_m = 2 cos(πm/(N+1)),    h_m(j) = ψ_m(j)².
 
@@ -63,15 +63,16 @@ there is no price, and the cells |a⟩⟨b| at k_Z = 2, where the light takes it
 only by way of k_Z = 2. Written in the waves ψ_m, the excitation has weights p_m and coherences that turn with
 E_a − E_b. Let γ come up from zero, stay small against these differences and change slowly against them, and let the
 window, measured in s, stay what it is, so that it reaches over many of their swings. Then the coherences average out
-and only the p_m go on. In s the light alone gives dρ/ds = −ρ + diag ρ, so dp_m/ds = −p_m + h_m · n, and with n = Σ_m
-p_m h_m
+and only the p_m go on. In s the light alone gives dρ/ds = −ρ + diag ρ, so dp_m/ds = −p_m + h_m · n, and with n =
+Σ_m p_m h_m
 
     dn/ds = −n + A n,    A = Σ_m h_m h_mᵀ.                                                      (2)
 
-[Which bond answers most](../../experiments/dynamics/WHICH_BOND_ANSWERS_MOST.md#5-the-rule-in-weak-light) reads the slow
-fall and the beats of ψ_1 from the same limit. Every first order below is the one of this limit: the changed chain has
-its own waves, its own heights and its own A, and the start has all its weight on the changed ψ_k. What is left of ψ_k
-on the other waves is a coherence that swings; against a slow w_j in (3) it counts for nothing.
+[Which bond answers most](../../experiments/dynamics/WHICH_BOND_ANSWERS_MOST.md#5-the-rule-in-weak-light) takes ψ_1
+through weak light that is there at once, with its slow fall and its beats. Every first order below is the one of this
+limit: the changed chain has its own waves, its own heights and its own A, and the start has all its weight on the
+changed ψ_k. What is left of ψ_k on the other waves is a coherence that swings; against a slow w_j in (3) it counts for
+nothing.
 
 With light that is there at once it is different, however weak it is. The coherences it drives are small, of the size of
 γ, but they swing at their own pace, and so their slope is of the size of γ too, like the slope of the slow fall. A
@@ -86,7 +87,7 @@ change δJ·V of the chain, V the matrix of one bond as on the page before. By l
 ## The theorem
 
 **Let d be 2, 3 or 4. In weak light without beats, and for any bond: f_j = 0 at every node, and over the places of one
-height the f_j add up to zero. So Σ_j f_j = 0 over all N places, in every window and for every course of the light.**
+height the f_j add up to zero. So Σ_j f_j = 0 over all N places, for every window in s.**
 
 ### 1. Places of one height paint one picture
 
@@ -95,9 +96,9 @@ of [the R90 proof](PROOF_R90_FROZEN_DIVISOR.md))
 
     h_m · h_l = (1 + ½δ_{m,l} + ½δ_{m,N+1−l}) / (N+1),    A = (𝟏𝟏ᵀ + ½(1 + R)) / (N+1),                 (4)
 
-with 𝟏 the vector of ones and R the mirror of the chain; the two are one statement, since h_m(j) = h_j(m). Hence A𝟏 = 𝟏,
-and A v = (Σ_j v_j · 𝟏 + v)/(N+1) for every v that is the same on both sides of the middle. The heights h_k are, and Σ_j
-h_k(j) = 1, so
+with δ_{m,l} = 1 for m = l and 0 otherwise, 𝟏 the vector of ones and R the mirror of the chain; the two are one
+statement, since h_m(j) = h_j(m). Hence A𝟏 = 𝟏, and A v = (Σ_j v_j · 𝟏 + v)/(N+1) for every v that is the same on both
+sides of the middle. The heights h_k are, and Σ_j h_k(j) = 1, so
 
     n(s) = 1/N + (h_k − 1/N) e^{−Ns/(N+1)}.                                                     (5)
 
@@ -142,12 +143,12 @@ adds up to 1, for the changed chain too. So Σ_m δh_m = 0, 𝟏·δh_m = 0 and 
 
     Σ_m h_m (δh_m · 𝟏_node).                                                                    (8)
 
-*The nodes see a short chain.* Put g = (N+1)/d. At the node rd the wave ψ_m is √(2/(N+1)) sin(πmr/g): on the nodes the
-waves look like those of a chain of g − 1 places. Call m and l of one family if l = ±m modulo g. On the nodes the waves
-of a family have the same heights (their signs may differ from node to node), waves of different families are at right
-angles, and the family of the multiples of g is zero. With V_lm the entry of the change between two waves, the first
-order of a wave is δψ_m = Σ_{l≠m} C_lm ψ_l, C_lm = V_lm/(E_m − E_l). Write (ψ_l · ψ_m)_node for the product taken over
-the nodes only. Then
+*The nodes see a short chain.* Put g = (N+1)/d. At the node rd, r = 1, …, g − 1, the wave ψ_m is √(2/(N+1)) sin(πmr/g):
+on the nodes the waves look like those of a chain of g − 1 places. Call m and l of one family if l = ±m modulo g. On the
+nodes the waves of a family have the same heights (their signs may differ from node to node), waves of different
+families are at right angles, and the family of the multiples of g is zero. With V_lm the entry of the change between
+two waves, the first order of a wave is δψ_m = Σ_{l≠m} C_lm ψ_l, C_lm = V_lm/(E_m − E_l). Write (ψ_l · ψ_m)_node for the
+product taken over the nodes only. Then
 
     δh_m · 𝟏_node = 2 Σ_{l ≠ m in the family of m} Re C_lm · (ψ_l · ψ_m)_node.
 
@@ -204,14 +205,15 @@ zero, and they do not. At N = 7 the three bonds get from (10)
 | ψ_2 | 0.115, 0.528, 0.413 | 0.115, 0.528, 0.413 |
 | ψ_4 | 0.827, 0.231, 0.596 | 0.824, 0.234, 0.596 |
 
-and place by place the two agree within 0.003. At N = 7 the beats together have the same share at places of one height,
-so the f_j° still cancel and the whole sum is made of tempos. It is not so at every N: for ψ_3 of five the slow fall
-leaves −0.21 and 0.21 of the sums at the first two bonds.
+and place by place the two agree within 0.003. At N = 7 the beats together have the same share at places of one height
+off the nodes, and at the nodes f_j° is zero, so the f_j° still cancel and the whole sum is made of tempos. It is not so
+at every N: for ψ_3 of five the slow fall leaves −0.21 and 0.21 of the sums at the first two bonds.
 
 A wave can hear one thing more of a bond, the *swing*: an entry of V that turns with the frequency of a beat. The entry
 with ψ_{3k} is one, and the waves of this page are [the ones for which no bond has
 it](PROOF_PTF_LIT_HALF_CLOSURE.md#which-waves-these-are). Among them, up to N = 60, only those with d = 4 and N + 1 a
-multiple of 12 hear another, the entry with the middle wave. For these (10) misses single places.
+multiple of 12 hear another, the entry with the middle wave, and there not all pairs of waves that beat with one
+frequency shift alike. (10) is not written for these.
 
 ## What it needs, and what it does not say
 
@@ -221,10 +223,11 @@ multiple of 12 hear another, the entry with the middle wave. For these (10) miss
   An energy at place 2 of seven has one, and ψ_2 does not close under it. (Step 2 needs the entry for δh_k. In the
   second sum of (7), where 𝟏_even·δh_m stands for every wave, m and its partner cancel: h_m is the same for both, and
   Re C changes its sign.)
-- **Which light.** Weak, coming up from zero, slowly changing, and the same at every place. Beyond that its course does
-  not matter, nor does the window, as long as it reaches over many swings. At the nodes any light seems to do, as it
-  does for the lit half: with other light there the sums for ψ_2 and ψ_4 of seven still go to zero. That is computed,
-  not proven. With twice the light on the first place they do not.
+- **Which light.** Weak, coming up from zero, slowly changing, and the same at every place. Its course between does not
+  matter, nor does the window, as long as it reaches over many swings. Light that starts at half its strength and rises
+  slowly from there will not do: the sums for ψ_2 and ψ_4 of seven then do not go to zero with γ. At the nodes any light
+  seems to do, as it does for the lit half: with other light there the sums for ψ_2 and ψ_4 of seven still go to zero.
+  That is computed, not proven. With twice the light on the first place they do not.
 - **How small.** It is the first order in the change of the bond. In light that is there at once the shift of a beat
   adds up over a time of the order 1/γ, so in (10) the change has to be small against γ.
 - **The other waves.** For some of them the whole sum is small at some bonds in light that is there at once. Why, this
