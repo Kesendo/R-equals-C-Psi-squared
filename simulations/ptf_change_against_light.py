@@ -11,7 +11,8 @@ not by a slope. x = δJ/γ.
      the swing; for small x, and where there is no swing, its minimum is the first order computed elsewhere;
   2. the same against the excitation evolved and fitted;
   3. large x: the bound on the way to the slow fall, whose sum is zero for the spacings 2, 3 and 4;
-  4. the light of the painters' page, γ = 0.05, where a change of 0.1 is x = 2.
+  4. the light of the painters' page, γ = 0.05, where a change of 0.1 is x = 2;
+  5. a change that stays while the light is far below it, which the proof does not cover.
 
 Prints and gates; about half a minute.
 """
@@ -157,7 +158,9 @@ def check_large():
                 assert max(abs(limit(N, k, one_bond(N, b)).sum()) for b in range(N // 2)) < 1e-9
                 fall = bound[1:] / bound[:-1] if N > 2 else np.full(1, 1 / 4)          # what four times x leaves of the bound
                 swing = spacing(N, k) == 4 and (N + 1) % 12 == 0
-                assert (fall > 0.4).any() if swing else (np.abs(fall - 1 / 4) < 1e-9).all()
+                one = np.abs(fall - 1 / 4) < 1e-9                                       # place by place: a quarter, or more where
+                assert ((one | (fall > 1 / 4)).all() and (fall > 0.4).any()) if swing else one.all()      # a swing is heard
+                assert most[-1] < 0.03
                 print(f"   N = {N:2d}, ψ_{k}, spacing {spacing(N, k)}: " + ", ".join(f"{v:.4f} at x = {x}" for v, x in zip(most, sizes)) +
                       (f"; a swing, 4x leaves up to {fall.max():.2f} of the bound" if swing else f"; K = {K:.1f}"))
     jump = [answer(7, 1, one_bond(7, 0), x)[0][3] for x in (8.5, 9)]
@@ -178,8 +181,18 @@ def check_painters():
                 assert np.abs(np.array([even[2] - odd[2], even[2] + odd[2]]) - {1: (-0.004, 0.048), 2: (0.041, 0.001), 3: (0.049, 0.003)}[k]).max() < 2e-3
 
 
+def check_fixed():
+    print("5. A change that stays, δJ = 0.02, in light of 0.0002, N = 7, bond 1: half of +δJ less -δJ against the slow fall")
+    for k in (1, 4):
+        V = one_bond(7, 0)
+        seen = halves(7, k, V, (0.02,), 0.0002, low=0.8, high=1.25, dt=0.1, look=1.0)[0][0] / 0.02
+        print(f"   ψ_{k}: sum {seen.sum():+.3f}, slow fall {limit(7, k, V).sum():+.3f}, largest distance at any place {np.abs(seen - limit(7, k, V)).max():.3f}")
+        assert np.abs(seen - limit(7, k, V)).max() < 0.01
+
+
 if __name__ == "__main__":
     check_small()
     check_sweep()
     check_large()
     check_painters()
+    check_fixed()

@@ -12,11 +12,11 @@ hypotheses/PERSPECTIVAL_TIME_FIELD.md, Section 2.1 (the sums at a change of 0.1 
 docs/proofs/PROOF_PTF_SLOW_LIGHT_CLOSURE.md: the slow fall, its first orders, the tempos, "the change has to be small against γ"; docs/proofs/PROOF_PTF_LIT_HALF_CLOSURE.md: which waves
 experiments/dynamics/WHICH_BOND_ANSWERS_MOST.md §5: beats, swing and tempo of ψ_1
 simulations/results/pi_pair_closure_investigation/FINDINGS.md: ψ_1 of three, a wave of this page, scanned in the change at one light
-compute/RCPsiSquared.Diagnostics/Foundation/Symphony.cs (tempo certification) and compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs, the clock movement: sums stay when the change is scaled along with coupling and light
+compute/RCPsiSquared.Diagnostics/Foundation/Symphony.cs (tempo certification), its plan docs/superpowers/plans/2026-06-12-symphony-clock-movement.md and compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs, the clock movement: sums stay when the change is scaled along with coupling and light
 docs/CAUGHT_ERRORS.md, entry of 2027-01-01 on the painters' closure: ψ_1 leaves its first order between 0.05 and 0.1
 experiments/dynamics/THE_CRACKED_BELL.md with compute/MirrorWorld/Warble.cs, and hypotheses/HANDSHAKE_GEOMETRY.md: a split by a changed bond against the light, on a ring and for resolution
 Adjacent: the cracked bell and the tempos of the slow-light page do not cite each other. Not joined: the jump of site 3 in PERSPECTIVAL_TIME_FIELD.md at a light of 0.0125; (1) taken on that window has one valley
-Searched, nothing on this ratio for the painters: docs/GLOSSARY.md, docs/ANALYTICAL_FORMULAS.md, simulations/framework/ with confirmations.py, the Claim graph in compute/RCPsiSquared.Core/, the rest of compute/RCPsiSquared.Diagnostics/ and of compute/MirrorWorld, recovered/, reflections/, docs/superpowers/, docs/outbound/
+Searched, nothing on this ratio for the painters: docs/GLOSSARY.md, docs/ANALYTICAL_FORMULAS.md, simulations/framework/ with confirmations.py, the Claim graph in compute/RCPsiSquared.Core/, the rest of compute/RCPsiSquared.Diagnostics/ and of compute/MirrorWorld, recovered/, reflections/, the rest of docs/superpowers/, docs/outbound/
 -->
 
 ## What this is about
@@ -186,7 +186,8 @@ limit, where +δJ and −δJ give the same u_j. At 0.1 it is positive for ψ_1 t
 
 - **How small is small.** The change has to be small against J, and 0.1 is not small enough: there the even part is often
   larger than the part this page speaks of. The proof takes the light and the change to zero together. A change that
-  stays while the light alone goes to zero is not covered.
+  stays while the light alone goes to zero is not covered by it. Computed at N = 7 and the end bond, with δJ = 0.02 in
+  light of 0.0002, half the difference of +δJ and −δJ lies within 0.01 of the slow fall at every place, for ψ_1 and ψ_4.
 - **How large is large.** (2) is a bound. Where the jumps lie, this page does not say.
 - **Other light.** Strong light is not covered, nor is light that changes in time.
 - **Other waves.** For them the sum goes to that of the slow fall. Up to N = 12, over the window to s = 4, each of them
