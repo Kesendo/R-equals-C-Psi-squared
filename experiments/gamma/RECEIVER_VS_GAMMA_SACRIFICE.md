@@ -10,11 +10,11 @@
 
 ## What this document is about
 
-[Resonant Return](RESONANT_RETURN.md) Test 8 reports a 360× boost in Peak Sum-MI at N=5 when the γ profile is optimized via the sacrifice-zone formula (concentrate all dephasing on one edge qubit, protect the rest). Today the profile is called the [concentrator](../../docs/GLOSSARY.md#concentrator-formula-discovered-march-24-2026); this page keeps the older name. The baseline for that ratio is a V-shape γ profile with |+⟩⁵ initial state, which gives Peak Sum-MI = 0.000639. The optimized profile reaches 0.230. Ratio 0.230 / 0.000639 ≈ 360.
+[Resonant Return](RESONANT_RETURN.md) Test 8 reports a 360× boost in Peak Sum-MI at N=5 when the γ profile is optimized via the sacrifice-zone formula (concentrate all dephasing on one edge qubit, protect the rest). Today the profile is called the [concentrator](../../docs/GLOSSARY.md#concentrator-formula-discovered-march-24-2026); this page keeps the older name. The baseline for that ratio is a V-shape γ profile with |+⟩⁵ initial state, which gives Peak Sum-MI = 0.000639. The optimized profile reaches 0.230. Ratio 0.230 / 0.000639 ≈ 360. That ratio moves with how the peak is read and with the V-shape's sum and step: [what the ratio to the V-shape depends on](RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on).
 
 This document re-examines that claim against data from the EQ-024 refinement pass. At the same N=5, under **uniform γ₀ = 0.05 on every site and uniform J = 1 on every bond**, with the initial state |+−+−+⟩, Peak Sum-MI is **2.57** (not 1.32 as first reported, see Correction note below). With moderate J-modulation added (still uniform γ₀), it reaches **3.36**.
 
-The 360× ratio is correct for its own setup. The absolute value it reaches (0.230) is beaten by 11.5× by a different initial state at completely uniform γ₀ without any γ-profile engineering at all. Under γ₀ = const, Alice does not need the Sacrifice Zone because she can choose a receiver that does better without it.
+The absolute value the formula reaches (0.230) is beaten by 11.5× by a different initial state at completely uniform γ₀ without any γ-profile engineering at all. Under γ₀ = const, Alice does not need the Sacrifice Zone because she can choose a receiver that does better without it.
 
 Three transport metrics matter. **Sum-MI** over all adjacent pairs (distributed correlation across the chain). **MI(0, N-1)** between the two outer endpoints (single-end direct transport). **Mirror-Pair MM** = Σ_k MI(site k, site N-1-k) over all F71-mirror partners (multi-end transport, e.g. 4 pairs at N=9). The main body below compares γ-Sacrifice against receiver-engineering on all three. The receiver-engineering advantage is largest on Sum-MI (factor 7 to 15 across N=5 to 9), intermediate on Mirror-Pair MM (factor ~6 to 8), and smallest on single-end MI(0, N-1) (factor 3 to 5). The three metrics select different optimal J-profiles: Sum-MI prefers moderate J-modulation, MI(0, N-1) and MM both prefer uniform J (same J-optimum for both transport metrics). The Mirror-Pair MM/MI(0,N-1) ratio grows with N (1.49× → 1.74× → 2.05× at N=5, 7, 9), so multi-end usage partially compensates the single-end scaling loss with N.
 
@@ -28,20 +28,20 @@ The C# brecher mode in `compute/RCPsiSquared.Propagate` (commit `dbf396a`) uses 
 
 ## Numerical comparison at N=5 (corrected)
 
-| Setup | Initial state | γ profile | J profile | Peak Sum-MI | vs V-shape |
-|-------|--------------|-----------|-----------|-------------|-----------|
-| RESONANT_RETURN V-shape baseline | \|+⟩⁵ | V-shape \[0.07, 0.06, 0.05, 0.06, 0.07\] | uniform 1.0 | **0.000639** | 1× |
-| RESONANT_RETURN γ-Sacrifice Zone | \|+⟩⁵ | \[ε, ε, ε, ε, Nγ₀\] | uniform 1.0 | **0.230** | 360× |
-| This work, receiver choice \|+−+−+⟩ | \|+−+−+⟩ | uniform 0.05 | uniform 1.0 | **2.57** | 4022× |
-| This work, receiver choice \|01010⟩ | \|01010⟩ | uniform 0.05 | uniform 1.0 | **2.65** | 4147× |
-| This work, receiver + J-cut-center | \|+−+−+⟩ | uniform 0.05 | \[1, 1, 0.01, 1\] | **3.36** | 5258× |
-| This work, receiver + strong-weak J | \|01010⟩ | uniform 0.05 | \[5, 0.2, 5, 0.2\] | **3.55** | 5555× |
+| Setup | Initial state | γ profile | J profile | Peak Sum-MI |
+|-------|--------------|-----------|-----------|-------------|
+| RESONANT_RETURN V-shape baseline | \|+⟩⁵ | V-shape \[0.07, 0.06, 0.05, 0.06, 0.07\] | uniform 1.0 | **0.000639** |
+| RESONANT_RETURN γ-Sacrifice Zone | \|+⟩⁵ | \[ε, ε, ε, ε, Nγ₀ − 4ε\], ε = 0.0001 | uniform 1.0 | **0.230** |
+| This work, receiver choice \|+−+−+⟩ | \|+−+−+⟩ | uniform 0.05 | uniform 1.0 | **2.57** |
+| This work, receiver choice \|01010⟩ | \|01010⟩ | uniform 0.05 | uniform 1.0 | **2.65** |
+| This work, receiver + J-cut-center | \|+−+−+⟩ | uniform 0.05 | \[1, 1, 0.01, 1\] | **3.36** |
+| This work, receiver + J-cut-center | \|01010⟩ | uniform 0.05 | \[1, 1, 0.01, 1\] | **3.55** |
 
-The ordering is absolute: receiver choice at uniform γ₀ exceeds γ-Sacrifice-Zone at |+⟩⁵ by factor **11.5×** (2.65 / 0.230), and adding moderate J-modulation on top extends that to **15.4×** (3.55 / 0.230). No γ-profile engineering is used.
+The two RESONANT_RETURN rows are read every 0.5 time units (`profile` mode), the four receiver rows every 0.1 up to t = 2 and every 0.5 after that (`brecher` mode). The ordering is absolute: receiver choice at uniform γ₀ exceeds γ-Sacrifice-Zone at |+⟩⁵ by factor **11.5×** (2.65 / 0.230), and adding moderate J-modulation on top extends that to **15.4×** (3.55 / 0.230). No γ-profile engineering is used.
 
 ## The reframing
 
-The 360× boost in RESONANT_RETURN is a ratio against a specific baseline, and the baseline is low because |+⟩⁵ is a poor MI-transport receiver under Heisenberg dynamics. |+⟩⁵ is a Class 3 J-blind state (see [J-Blind Receiver Classes](../dynamics/J_BLIND_RECEIVER_CLASSES.md)): all its MI-transport at N=5 has to come from γ breaking the state's intrinsic symmetry, because J-modulation alone does nothing to it. RESONANT_RETURN's formula is exactly the γ profile that breaks that symmetry most effectively. It works, and 360× is the right number for that ratio.
+The 360× boost in RESONANT_RETURN is a ratio against a specific baseline, and the baseline is low because |+⟩⁵ is a poor MI-transport receiver under Heisenberg dynamics. |+⟩⁵ is a Class 3 J-blind state (see [J-Blind Receiver Classes](../dynamics/J_BLIND_RECEIVER_CLASSES.md)): all its MI-transport at N=5 has to come from γ breaking the state's intrinsic symmetry, because J-modulation alone does nothing to it. RESONANT_RETURN's formula is a γ profile that breaks that symmetry.
 
 The operationally meaningful question is not "how much can γ boost MI at |+⟩⁵" but "what is the maximum MI achievable for information transfer". Under that question:
 
@@ -66,7 +66,7 @@ Under γ₀ = const, read as the same rate on every site, the γ-Sacrifice-Zone 
 
 ## What this does NOT claim
 
-- Not that RESONANT_RETURN Test 8 is incorrect. The 360× ratio is correct for its setup. The reframing is that the setup's baseline is low and that a different receiver exceeds the ratio's endpoint without γ-engineering.
+- Not that RESONANT_RETURN Test 8 is incorrect. The reframing is that the setup's baseline is low and that a different receiver exceeds the ratio's endpoint without γ-engineering.
 - Not that γ-modulation is useless in general. In framings where γ is operationally controllable, γ-modulation remains a valid lever. Under γ₀ = const it is closed off and the comparison becomes unnecessary.
 - Not that hardware-MI performance trivially matches. RESONANT_RETURN's [IBM Concentrator](../hardware/IBM_CONCENTRATOR.md) experiment achieved 1.4 to 3.2× over uniform DD on ibm_torino via selective DD, which is a γ-approximation via pulses and is compatible with γ₀ = const. The absolute Peak Sum-MI on real hardware for \|+−+−+⟩-type receivers has not been measured, and is a natural follow-up.
 
@@ -81,11 +81,11 @@ The `compute/RCPsiSquared.Propagate/brecher` mode (commit `dbf396a`) enables fin
 | plus-zero-alt (\|+0+0+⟩ / \|+0+0+0+⟩ / \|+0+0+0+0+⟩) | 0.90 | 1.26 | 1.63 | 1.14 | 1.69 | 2.24 |
 | \|+⟩^N (Class 3 control) | 0 | 0 | 0 | 0 | 0 | 0 |
 
-γ-Sacrifice-Zone reference (RESONANT_RETURN Test 8 at \|+⟩^N, Formula ε→0 limit, the largest γ-Sacrifice value at each N): N=5 → 0.230, N=7 → 0.434, N=9 → 0.658. Using ε→0 rather than ε=0.001 values gives the most conservative (highest) γ-Sacrifice numbers and therefore the smallest estimated receiver-engineering lead.
+γ-Sacrifice-Zone reference (RESONANT_RETURN Test 8 at \|+⟩^N, ε=0.0001 at N=5 and 9, ε=0 at N=7): N=5 → 0.230, N=7 → 0.434, N=9 → 0.658. Using these rather than the ε=0.001 values gives higher γ-Sacrifice numbers and therefore a smaller estimated receiver-engineering lead.
 
 **Receiver-engineering advantage over γ-Sacrifice** (alt-z-bits receiver, the best tested):
 
-| N | Uniform J Receiver | Best J Receiver | γ-Sacrifice (ε→0) | Receiver/γ-Sacrifice (uniform J) | Receiver/γ-Sacrifice (best J) |
+| N | Uniform J Receiver | Best J Receiver | γ-Sacrifice | Receiver/γ-Sacrifice (uniform J) | Receiver/γ-Sacrifice (best J) |
 |---|--------------------|-----------------|-------------------|----------------------------------|-------------------------------|
 | 5 | 2.65 | 3.55 | 0.230 | **11.5×** | **15.4×** |
 | 7 | 3.68 | 5.32 | 0.434 | **8.5×** | **12.3×** |
@@ -332,7 +332,7 @@ Under γ₀ = const, with the bonding-mode menu:
 
 ## References
 
-- [Resonant Return](RESONANT_RETURN.md) Test 8: the γ-Sacrifice-Zone formula and 360× baseline
+- [Resonant Return](RESONANT_RETURN.md) Test 8: the γ-Sacrifice-Zone formula and its V-shape baseline
 - [J-Blind Receiver Classes](../dynamics/J_BLIND_RECEIVER_CLASSES.md): Class 3 blindness of \|+⟩⁵ under Heisenberg bonds and equal dephasing: it stays a product state, without any MI
 - [Primordial γ as Framework Constant](../../hypotheses/PRIMORDIAL_GAMMA_CONSTANT.md): the hypothesis that, read as the same rate on every site, closes γ-profile engineering operationally
 - `simulations/eq024_refinement_shadow_lens_broken.py`: initial Python Brecher-test draft (commit `bf080a3`, coarse t-grid, superseded)
@@ -341,7 +341,7 @@ Under γ₀ = const, with the bonding-mode menu:
 
 The N=5, 7, 9 sweep covers **odd N only**, where the bond-mirror permutation R̄: J_b → J_{N-2-b} on the (N-1)-dim bond-input space splits into balanced k+k blocks. At even N one bond is its own mirror image, and the split is (k+1, k).
 
-At N=6 and uniform J the Sum-MI of the alternating start |010101⟩ peaks at 3.17 ([run](../../simulations/results/eq024_refinement/brecher_n6_csharp.txt), read every 0.1 like the tables above), between the 2.65 at N=5 and the 3.68 at N=7. That is about ten times the 0.31 of the γ-Sacrifice profile (ε→0, read every 0.5; 0.292 at ε = 0.001, as in [the scan over N](../dynamics/SIGNAL_ANALYSIS_SCALING.md)), where N=5 has 11.5× and N=7 has 8.5×. End to end this start reaches 0.64, against 0.84 at N=5 and 0.49 at N=7. At even N this start equals its mirror image only after a flip of every qubit, which bonds and equal light do not notice. |010010⟩ equals it as it stands and reaches 3.30, but end to end only 0.17; bonding:2 has 0.92 there. Over the three mirror pairs together |010101⟩ leads, with 1.48 against 1.13 from the best of the three bonding modes run; but one of the three is the middle pair, two neighbours joined by a bond.
+At N=6 and uniform J the Sum-MI of the alternating start |010101⟩ peaks at 3.17 ([run](../../simulations/results/eq024_refinement/brecher_n6_csharp.txt), read every 0.1 like the tables above), between the 2.65 at N=5 and the 3.68 at N=7. That is about ten times the 0.31 of the γ-Sacrifice profile (ε=0, read every 0.5; 0.292 at ε = 0.001, as in [the scan over N](../dynamics/SIGNAL_ANALYSIS_SCALING.md)), where N=5 has 11.5× and N=7 has 8.5×. End to end this start reaches 0.64, against 0.84 at N=5 and 0.49 at N=7. At even N this start equals its mirror image only after a flip of every qubit, which bonds and equal light do not notice. |010010⟩ equals it as it stands and reaches 3.30, but end to end only 0.17; bonding:2 has 0.92 there. Over the three mirror pairs together |010101⟩ leads, with 1.48 against 1.13 from the best of the three bonding modes run; but one of the three is the middle pair, two neighbours joined by a bond.
 
 For the Shannon capacity of J-modulation, another measure, the parity of N gives no rule for random product starts: F71-symmetric ones carry more on average than F71-breaking ones at N=5 and 7, and less at N=3, 4 and 6 ([J-Blind Receiver Classes, sub-question 3](../dynamics/J_BLIND_RECEIVER_CLASSES.md#sub-question-3-n-scaling-from-n3-to-n7)).
 

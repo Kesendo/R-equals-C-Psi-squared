@@ -64,9 +64,9 @@ Four results that a new reader should see first:
 
 ### 1. One-line formula for a spatial noise profile (March 24, 2026)
 Concentrate all dephasing on one edge qubit, protect the rest.
-gamma_edge = N*gamma_base - (N-1)*epsilon. C#-validated from N=5 (360×)
-through N=15 (68×) vs V-shape (peak created Sum-MI, a transport metric,
-ε→0 sim ideal; selective over uniform DD on hardware: 1.4-3.2×, a
+gamma_edge = N*gamma_base - (N-1)*epsilon. C#-validated at odd N from 5 through 15: from |+⟩⊗N a peak Sum-MI of 0.230 bits at N=5 through 1.407 at N=15,
+more than a V-shaped profile (a transport metric, sim at ε=0.0001; [what the ratio to the V-shape depends on](gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on);
+selective over uniform DD on hardware: 1.4-3.2×, a
 different comparison). In the finite N=2–15 scan, SumMI
 increases while the earlier quadratic fit increasingly overpredicts N=11–15.
 On ibm_torino, selective DD created 1.4-3.2× more Sum-MI than uniform DD (one run, Tier 2; the formula itself not flown).
@@ -121,7 +121,7 @@ interference require additional gates.
 | [γ Control](gamma/GAMMA_CONTROL.md) | Two-lever noise law, for the mutual information of the two end pairs: within a shape less Σγ wins at the rates swept; at fixed Σγ concentration at the centre wins (at Σγ = 0.13 +46%, the V-shape only +6%; the March +124% was a Σγ confound); a fast AC modulation averages out, a slow one counts by what falls before the reading; the March decoder's resolution figure did not survive its control |
 | [Relay Protocol](dynamics/RELAY_PROTOCOL.md) | Finite N=11 comparison: about +84.0% from stored values at unmatched time/dose; nominal 0.78/stage executes as 0.75/stage, not an isolated scheduling benefit |
 | [Scaling Curve](dynamics/SCALING_CURVE.md) | MI vs chain length (N=3 to N=11), hierarchy falsification, push vs pull principle |
-| [Resonant Return](gamma/RESONANT_RETURN.md) | SVD-optimal profiles (10×), sacrifice-zone formula (360× at N=5 through 68× at N=15, peak Sum-MI transport, ε→0 sim), frequency pulsing falsified. The formula: gamma_edge = N*gamma_base - (N-1)*epsilon |
+| [Resonant Return](gamma/RESONANT_RETURN.md) | SVD-optimal profiles (10×), sacrifice-zone formula (from \|+⟩⊗N a peak Sum-MI of 0.230 bits at N=5 through 1.407 at N=15, a transport metric, sim at ε=0.0001; [what its ratio to the V-shape depends on](gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)), frequency pulsing falsified. The formula: gamma_edge = N*gamma_base - (N-1)*epsilon |
 | [Finite-N SumMI Scan](dynamics/SIGNAL_ANALYSIS_SCALING.md) | Edge-concentrated profile evaluated at N=2–15. SumMI increases on the sampled rows, but the quadratic fit misses N=11/13/15 by 6%/12%/19%; no asymptotic law, constant brake, or two-channel mechanism is inferred |
 | [Temporal Sacrifice](crossing/TEMPORAL_SACRIFICE.md) | On an N=7 chain sampled every half time unit, the endpoint MI is largest in the row in which the endpoint pairs are first seen below CΨ = ¼; the grid does not decide whether the two coincide, and no fold mechanism was observed. With Bell+bath: CΨ oscillates around ¼ (135 crossings by t = 20 at J=5.0) while the MI pulses and the swing dies away |
 | [CMRR Break under Non-Uniform γ](dynamics/CMRR_BREAK_NONUNIFORM_GAMMA.md) | Non-uniform dephasing breaks the CMRR coherence selection rule. Effect is mode-selective: gradient profiles show +1.35 slope, single-site bumps −0.19 (the gradient is reflection-odd and has no k=1 content) |

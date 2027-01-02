@@ -159,9 +159,9 @@ tier:
   per feature (four profiles,
   2 bits, told apart without error from exact readings in simulation)
   ([Gamma as Signal](../../experiments/gamma/GAMMA_AS_SIGNAL.md), Tier 2).
-  Shaping where the
-  light falls beats a smooth profile by 360× at N = 5, 139× at N = 9, in
-  simulation (peak created nearest-neighbour MI, a transport number), and
+  Concentrating the
+  light on one edge site beats a smooth profile at N = 5 to 9 in
+  simulation (peak created nearest-neighbour MI, a transport number; [what the ratio to a V-shaped profile depends on](../../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)), and
   selective decoupling that leaves the concentrator edge alone beat uniform
   decoupling by up to 3.2× on ibm_torino, a different measurement with its
   mechanism attribution still open
@@ -323,8 +323,8 @@ in time. The [concentrator](../INSIDE_OUTSIDE_THE_SACRIFICE_ZONE.md)
 (formerly "sacrifice zone") shapes WHERE the light falls: concentrate it on
 one edge site and the peak created nearest-neighbour MI (edge pair
 included) beats a smoothly graded
-profile by 360× at N = 5, 139× at N = 9, in simulation (a peak created
-nearest-neighbour Sum-MI ratio, a transport number, not a lifetime), while
+profile at N = 5 to 9 in simulation (a transport number, not a lifetime;
+[what the ratio to a V-shaped profile depends on](../../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)), while
 on ibm_torino the companion measurement beat uniform
 decoupling by up to 3.2×, its mechanism attribution still open. The [Relay Protocol](../../experiments/dynamics/RELAY_PROTOCOL.md)
 shapes WHEN: relay stations take turns standing in the light, each stage

@@ -176,8 +176,8 @@ pattern written into its rates can be read, decoded, and optimized.
 The climax of this path is twofold. First the concentrator formula: a
 single, counterintuitive insight (concentrate all the noise on one edge
 and protect the rest) that raises the peak mutual information a chain
-creates by 139-360 times in simulation (5 to 9 qubits) over the best
-hand-designed profile. Then
+creates in simulation (5 to 9 qubits) above that of a
+hand-designed profile ([what the ratio to a V-shaped profile depends on](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)). Then
 its successor, receiver engineering: choose the *initial state* rather
 than the noise profile, and the bonding modes' end-to-end lead grows
 with system size; the chosen state won live on IBM hardware too.
@@ -230,10 +230,10 @@ with this?", this is your path.
    protect the rest. The SVD (singular value decomposition: extract the
    dominant independent response directions) of a response matrix, ten
    observables against the site rates (10x improvement), led to numerical
-   optimization (100x) led to
-   analytical insight: 139 to 360 times the best hand-designed (V-shape)
-   profile, on peak created Sum-MI in the ideal simulation at N = 5 to
-   9, and 1.4 to 3.2 times uniform decoupling on hardware.
+   optimization, which led to analytical insight: more peak created Sum-MI than a
+   hand-designed (V-shape) profile in the ideal simulation at N = 5 to
+   9 ([what the ratio to the V-shape depends on](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)),
+   and 1.4 to 3.2 times uniform decoupling on hardware.
 
 7. [Receiver vs γ-Sacrifice](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md) +
    [IBM Receiver Engineering](../experiments/hardware/IBM_RECEIVER_ENGINEERING_SKETCH.md):

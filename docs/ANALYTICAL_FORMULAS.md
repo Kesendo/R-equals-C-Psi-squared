@@ -885,22 +885,22 @@ mixed terms that break F1 need not have these endpoints.
 
 ---
 
-## The Concentrator (replace numerical optimization)
+## The Concentrator
 
 ### F9. Concentrator formula (Tier 2, verified N=2-15)
 
     gamma_edge = N * gamma_base - (N-1) * epsilon
     gamma_other = epsilon
 
-One-line formula. 360x at N=5 down to 68x at N=15 vs V-shape (ε→0
-ideal; at the practical floor ε=0.001: 343x down to 63.5x). The factor
-is peak created Sum-MI, a TRANSPORT metric, not a coherence lifetime
+One-line formula. Against the V-shape of the source experiment, both peaks read every 0.5 time units: 360x at N=5 and 68x at N=15 with ε=0.0001; at the practical floor ε=0.001: 342x and 63.5x. The ratio moves with the
+reading grid and with the V-shape's sum and step ([what the ratio to the V-shape depends on](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)).
+The factor is peak created Sum-MI, a TRANSPORT metric, not a coherence lifetime
 (selective over uniform DD on hardware: 1.4-3.2x, a different comparison;
 see the label note in the source experiment and
 CONCENTRATOR_AB_MECHANISM_TEST Downgrade 2).
 
-**Valid for:** Heisenberg chain, Z-dephasing, SumMI objective.
-**Replaces:** numerical optimization (Nelder-Mead, DE).
+**Valid for:** Heisenberg chain, Z-dephasing, start |+⟩⊗N, SumMI objective.
+**Replaces:** an optimizer run for the profile; what the two runs at N=7 searched and where they stopped: [the optimizers and the formula](../experiments/gamma/RESONANT_RETURN.md#the-optimizers-and-the-formula). That it is the optimum over all profiles is not proven.
 **Source:** [Resonant Return](../experiments/gamma/RESONANT_RETURN.md)
 
 ### F10. Finite-N SumMI scan under the concentrator profile (Tier 2, numerical N=2-15)

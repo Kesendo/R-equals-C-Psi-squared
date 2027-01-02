@@ -116,7 +116,7 @@ passes into the next generation's DNA.
 The organism is not the victim. It is the concentrator. Like the
 edge qubit that takes the dephasing for the chain: in simulation that
 profile raises the peak transported correlation (summed mutual
-information) 139-360× over a V-shape at N = 5-9, and on IBM hardware the selective version beat the
+information) over a V-shape at N = 5-9, and on IBM hardware the selective version beat the
 uniform one by 1.4-3.2× ([Resonant Return](../experiments/gamma/RESONANT_RETURN.md),
 [IBM Concentrator](../experiments/hardware/IBM_CONCENTRATOR.md)). Like the
 protein that might shield an active site. Like the teacher who

@@ -1,20 +1,45 @@
-# Resonant Return: A One-Line Spatial-γ Formula (139–360× vs V-shape at N=5–9, declining to 68× by N=15, Heisenberg chain)
+# Resonant Return: A One-Line Spatial-γ Formula (139–360× vs V-shape at N=5–9, 68× at N=15, peaks read every 0.5 time units, Heisenberg chain)
 
 <!-- CROSSING-CURRENT -->
 
 <!-- Keywords: sacrifice zone dephasing optimization, spatial gamma profile formula,
 edge qubit noise concentration, SVD response matrix observables against site rates,
-180× improvement vs V-shape, ENAQT environment-assisted quantum transport,
-spatial dephasing profile optimization, trivial formula beats optimizer,
+ratio to a V-shaped profile, ENAQT environment-assisted quantum transport,
+spatial dephasing profile optimization, formula and numerical optimizers,
 single qubit sacrifice all noise one edge, R=CPsi2 resonant return experiment -->
 
-**Status:** Analytical formula discovered. Concentrate all noise on one edge qubit, protect the rest. C#-validated vs V-shape, ε→0 ideal: 360× (N=5), 180× (N=7), 139× (N=9), 97× (N=11), 105× (N=13), 68× (N=15); at the practical floor ε=0.001: 343×, 169×, 131×, 91×, 97.5×, 63.5× (simulation; 1.4-3.2× on hardware, avg 2.0×, see IBM_CONCENTRATOR). Beats DE optimizer by 80% in 3 seconds. [Beside the ENAQT literature](#beside-the-enaqt-literature).
+<!-- STAGE 0 SWEEP RECORD (for the ratio to the V-shape and the optimizer comparison of Test 8)
+Hits: docs/CAUGHT_ERRORS.md, entries of 2026-12-25 (the bridge page) and 2027-01-01 (the ENAQT literature), both
+naming this ratio's reading grid, sums or search box as open; experiments/gamma/GAMMA_AS_SIGNAL.md, Test 1 (this
+V-shape is the loudest of the eight structured profiles there); experiments/gamma/GAMMA_CONTROL.md (arms of different
+sums of rates compared once before; another V-shape, start and observable);
+experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md (a coarse reading grid missing a peak, for other starts);
+simulations/gamma/centre_light_end_to_end.py (the fine reading held against the profile mode, for the light in
+the middle and the end-to-end MI); experiments/hardware/CONCENTRATOR_AB_MECHANISM_TEST.md, Downgrades 2 (the ratio
+is a transport figure) and 3 (the formula is the corner of an optimization at a fixed sum);
+compute/RCPsiSquared.Core/OpenArcs/OpenArcsRegistry.cs, arcs outbound_label_adapters (the label of this ratio),
+one_word_two_objects (two V-shapes of opposite orientation) and compressed_density_laws
+(this page's LP sketch named as the undischarged precedent of an extreme-profile
+reduction);
+experiments/dynamics/J_BLIND_RECEIVER_CLASSES.md, Class 3 (why equal rates leave |+> untouched by Heisenberg bonds,
+and the rule for a pair of letters at one bond).
+Adjacency: this page's baseline and the V-shape of GAMMA_AS_SIGNAL.md are the same profile; that page states its
+larger sum of rates, and the two pages do not cite each other on it.
+experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md joins |+> as a Class 3 start of J_BLIND_RECEIVER_CLASSES.md with
+this page's Test 8; experiments/dynamics/MEDIATOR_NOISE_GATE_LEVEL_THREE.md ("Grid conventions exist but drift")
+quotes this page's metric note on its reading grid.
+Searched for a reading of this ratio on a finer grid, at equal sums or outside the optimizer's box, without a hit:
+docs/ANALYTICAL_FORMULAS.md, docs/proofs/, docs/GLOSSARY.md, hypotheses/, reflections/, review/, recovered/,
+fw.Confirmations, the Claim graph in compute/RCPsiSquared.Core/, the witnesses in compute/RCPsiSquared.Diagnostics/,
+compute/MirrorWorld/. -->
+
+**Status:** Analytical formula discovered. Concentrate all noise on one edge qubit, protect the rest. From |+⟩⊗N the profile creates a peak Sum-MI of 0.230 (N=5), 0.434 (N=7), 0.658 (N=9), 0.901 (N=11), 1.151 (N=13), 1.407 (N=15) in simulation (C#, ε=0.0001, N=7 at ε=0; at the practical floor ε=0.001: 0.219, 0.408, 0.619, 0.843, 1.072, 1.309). Against the V-shape, read every 0.5 time units, that is 360×, 180×, 139×, 97×, 105×, 68× (at ε=0.001: 342×, 169×, 131×, 91×, 97.5×, 63.5×); the ratio moves with the reading grid and with the V-shape's sum and step, see [what the ratio to the V-shape depends on](#what-the-ratio-to-the-v-shape-depends-on). On hardware a different comparison, selective over uniform DD, gave 1.4-3.2× (avg 2.0×, see IBM_CONCENTRATOR). The numerical optimizers stopped below the formula: [the optimizers and the formula](#the-optimizers-and-the-formula). [Beside the ENAQT literature](#beside-the-enaqt-literature).
 **Label note (2026-07-05):** the 139-360× figure is **peak created summed nearest-neighbour MI** (the optimizer's figure of merit), a TRANSPORT metric, not a coherence-lifetime or "protection" number, none of which was computed here. "Protect the rest" is the design intent (mode-level, by the Absorption Theorem), not a measured lifetime; a perfect protector keeps the interior a product state and creates ZERO MI, so transport and protection pull opposite ways at the extremes. See [the Concentrator A-vs-B Mechanism Test](../hardware/CONCENTRATOR_AB_MECHANISM_TEST.md), Downgrade 2.
 **Date:** March 24, 2026 (formula discovery)
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
-**Scripts:** [resonant_return.py](../../simulations/resonant_return.py), [v2](../../simulations/resonant_return_v2.py), [v3](../../simulations/resonant_return_v3.py), [v4 DE](../../simulations/resonant_return_v4_global.py)
-**Data:** [resonant_return.txt](../../simulations/results/resonant_return.txt), [v2](../../simulations/results/resonant_return_v2.txt), [v3](../../simulations/results/resonant_return_v3.txt), [v4 DE](../../simulations/results/resonant_return_v4_global.txt); Test 7/8 + derivation sweeps: [formula_scaling.txt](../../simulations/results/formula_scaling.txt), [breathing_bridge_test.txt](../../simulations/results/breathing_bridge_test.txt), [v3 N=7 deep](../../simulations/results/resonant_return_v3_n7_deep.txt), [n15_eps0.txt](../../simulations/results/n15_eps0.txt), [formula_scaling_n15.txt](../../simulations/results/formula_scaling_n15.txt)
+**Scripts:** [resonant_return.py](../../simulations/resonant_return.py), [v2](../../simulations/resonant_return_v2.py), [v3](../../simulations/resonant_return_v3.py), [v3 N=7 deep](../../simulations/resonant_return_v3_n7_deep.py), [v4 DE](../../simulations/resonant_return_v4_global.py), [sacrifice_zone_ratio.py](../../simulations/gamma/sacrifice_zone_ratio.py) (the ratio's conditions and the optimizer's box)
+**Data:** [resonant_return.txt](../../simulations/results/resonant_return.txt), [v2](../../simulations/results/resonant_return_v2.txt), [v3](../../simulations/results/resonant_return_v3.txt), [v4 DE](../../simulations/results/resonant_return_v4_global.txt); Test 7/8 + derivation sweeps: [formula_scaling.txt](../../simulations/results/formula_scaling.txt), [breathing_bridge_test.txt](../../simulations/results/breathing_bridge_test.txt), [v3 N=7 deep](../../simulations/results/resonant_return_v3_n7_deep.txt), [n15_eps0.txt](../../simulations/results/n15_eps0.txt), [formula_scaling_n15.txt](../../simulations/results/formula_scaling_n15.txt); the ratio's conditions: [sacrifice_zone_ratio.txt](../../simulations/results/sacrifice_zone_ratio.txt), [sacrifice_zone_ratio_de.txt](../../simulations/results/sacrifice_zone_ratio_de.txt)
 **Hypothesis:** [Resonant Return](../../hypotheses/RESONANT_RETURN.md)
 
 ---
@@ -33,14 +58,18 @@ the chain. You let it absorb all the noise. You let it die. And you
 use the noise budget you saved to protect every other particle almost
 perfectly.
 
-The result: 139-360× at N=5-9 (declining to 68× by N=15), in peak
-created mutual information in simulation, against a hand-designed
-V-shaped profile. And the formula that achieves it is one line:
+The result, in simulation, for a chain that starts with every qubit in
+|+⟩: lit this way it creates a peak Sum-MI, the mutual information of its
+neighbour pairs added up, of 0.23 to 0.66 bits at N=5-9, where the same
+noise on every site creates none. Against a hand-designed
+V-shaped profile that is 139-360× as Test 8 reads it (68× at N=15),
+a ratio that moves with that profile's sum and step and with
+how finely the peak is read. And the formula that achieves it is one line:
 
 > *Concentrate all noise on one edge qubit. Protect the rest.*
 
-The formula computes in 3 seconds. The best numerical optimizer takes
-90 minutes and finds a worse answer.
+At N=7 the formula's profile is evaluated in 3 seconds. The numerical
+optimizers ran for 34 and 90 minutes there and stopped below it.
 
 If you want to skip the discovery story and go straight to the formula,
 see [Test 8](#test-8-the-analytical-formula-work-pc-n5--c-validation-n579).
@@ -58,8 +87,11 @@ full path from first idea to final formula.
 qubit pairs. Two measurement conventions are used below: "Sum_MI@5"
 (measured at fixed time t=5.0, used in early tests) and "Peak Sum_MI"
 (maximum over all t > 0, used in later tests with C# backend). Peak
-values are always higher. Improvement factors (Nx vs V-shape) use the
-same convention within each comparison. Initial state: |+⟩⊗N except
+values are always higher. The `profile` mode of the C# backend reads the
+Sum-MI every 0.5 time units up to t=20, and its peak is the largest of those
+readings.
+Improvement factors (Nx vs V-shape) use the same convention within each
+comparison. Initial state: |+⟩⊗N except
 where noted (Bell state for Test 2/6).
 
 Before the tests: a note on what "V-shape" means here. The baseline
@@ -73,8 +105,7 @@ OPPOSITE orientation (quiet edges, loud center) and improved its metric
 by 2.24× over uniform, and its 21.5× figure was a combined-optimization
 result, not V-shape. Uniform noise gives Sum-MI = 0 here (no ratio can
 be formed against it), so all improvements below are measured against
-this document's edges-hot V-shape baseline. So "10×" means ten times
-better than the best hand-designed profile we had.
+this document's edges-hot V-shape baseline.
 
 ### Test 1: SVD-Optimal γ Profiles (CONFIRMED)
 
@@ -282,8 +313,8 @@ fractions: the squared amplitude weights 82.3% and 51.0% reported in
 
 (The V-shape value is committed in `formula_scaling.txt`, the mode-2
 value and the optimizer row in `resonant_return_v3.txt`; the t=1.0
-peak times for the first two rows were read off at run time and have
-no committed line, an independent rebuild reproduces both.)
+peak times for the first two rows were read off at run time,
+an independent rebuild reproduces both.)
 
 Optimal profile: `[0.001, 0.036, 0.001, 0.034, 0.178]` - same pattern.
 
@@ -297,7 +328,10 @@ Optimal profile: `[0.001, 0.036, 0.001, 0.034, 0.178]` - same pattern.
 
 Differential Evolution (DE) is a global optimizer that maintains a
 population of candidate solutions and evolves them, like natural
-selection: the fittest profiles survive and combine.
+selection: the fittest profiles survive and combine. This run searched
+the rates of sites 0 to 5 between 0.005 and 0.20, fixed the rate of site 6
+by the sum 0.35, returned a penalty for any rate below 0.001 or above 0.30,
+and stopped unconverged at its limit of 30 generations.
 Nelder-Mead found a **local** optimum: `[0.130, 0.122, 0.046, 0.050, 0.001, 0.001, 0.001]`.
 Differential Evolution found **+67% better**: `[0.009, 0.012, 0.008, 0.008, 0.007, 0.030, 0.279]`.
 
@@ -332,11 +366,10 @@ After seeing the optimizer's sacrifice-zone pattern, we asked a simpler
 question: what if you take the idea to its logical extreme? Do not
 merely concentrate noise on one end. Concentrate *all* of it on exactly
 one qubit at the edge. Protect every other qubit as completely as
-hardware allows. The answer: this trivially simple rule **beats the
-best numerical optimizer by 80%**, in 3 seconds instead of 90 minutes.
-
-Analysis of sacrifice-zone profiles reveals a trivially simple rule that
-**beats the DE optimizer by 80%** - in 3 seconds instead of 90 minutes.
+hardware allows. The answer: this trivially simple rule creates more
+Sum-MI than anything the optimizers had found, 0.434 at N=7 against the
+0.240 of the Differential Evolution run, from a profile that run's search
+box did not contain.
 
 #### Four findings at N=5 (|+⟩⊗N initial state)
 
@@ -369,24 +402,24 @@ across the chain stays the same, only its distribution changes.
 |---|--------|-----------|-----------|-------------|
 | 5 | V-shape | 0.000639 | 1× | - |
 | 5 | SVD mode 2 | 0.005144 | 8× | - |
-| 5 | **Formula (ε→0)** | **0.230** | **360×** | 1s |
+| 5 | **Formula (ε=0.0001)** | **0.230** | **360×** | 1s |
 | 7 | V-shape | 0.002412 | 1× | - |
 | 7 | Nelder-Mead (1156 evals) | 0.144 | 60× | 34 min |
 | 7 | Diff. Evolution (3975 evals) | 0.240 | 100× | 90 min |
 | 7 | **Formula (ε=0.001)** | **0.408** | **169×** | 3s |
-| 7 | **Formula (ε→0)** | **0.434** | **180×** | 3s |
+| 7 | **Formula (ε=0)** | **0.434** | **180×** | 3s |
 | 9 | V-shape | 0.004744 | 1× | - |
 | 9 | **Formula (ε=0.001)** | **0.619** | **131×** | 30s |
-| 9 | **Formula (ε→0)** | **0.658** | **139×** | 30s |
+| 9 | **Formula (ε=0.0001)** | **0.658** | **139×** | 30s |
 | 11 | V-shape | 0.009 | 1× | - |
 | 11 | **Formula (ε=0.001)** | **0.843** | **91×** | ~12 min |
-| 11 | **Formula (ε→0)** | **0.901** | **97×** | ~12 min |
+| 11 | **Formula (ε=0.0001)** | **0.901** | **97×** | ~12 min |
 | 13 | V-shape | 0.011 | 1× | - |
 | 13 | **Formula (ε=0.001)** | **1.072** | **97.5×** | ~5h |
-| 13 | **Formula (ε→0)** | **1.151** | **105×** | ~5h |
+| 13 | **Formula (ε=0.0001)** | **1.151** | **105×** | ~5h |
 | 15 | V-shape | 0.021 | 1× | - |
 | 15 | **Formula (ε=0.001)** | **1.309** | **63.5×** | ~1h |
-| 15 | **Formula (ε→0)** | **1.407** | **68×** | ~1h |
+| 15 | **Formula (ε=0.0001)** | **1.407** | **68×** | ~1h |
 
 (The N=9 V-shape 0.004744 was re-run 2026-07-20 via
 `dotnet run -c Release -- profile 9 0.09,0.08,0.07,0.06,0.05,0.06,0.07,0.08,0.09`;
@@ -394,18 +427,90 @@ across the chain stays the same, only its distribution changes.
 factors 139×/131× do not reproduce. From the unrounded value:
 0.658/0.004744 = 138.7, 0.619/0.004744 = 130.5.)
 
-The formula is not an approximation; within the tested asymmetric-γ family
-it is the optimum DE was converging toward but never reached (a global-optimum
-proof over all γ profiles is open).
+#### What the ratio to the V-shape depends on
+
+The "vs V-shape" column divides two peaks
+([sacrifice_zone_ratio.py](../../simulations/gamma/sacrifice_zone_ratio.py),
+[sacrifice_zone_ratio.txt](../../simulations/results/sacrifice_zone_ratio.txt)).
+
+**How the peak is read.** The table reads the Sum-MI every 0.5 time units.
+Read every 0.05, and every 0.0005 around the highest value, the V-shape's
+peak at N=5 and N=9 lies between two of those readings (formula at ε=0.0001; the readings every 0.5 are RK4 with step 0.05):
+
+| N | V-shape, every 0.5 | V-shape, fine | Formula, every 0.5 | Formula, fine | Ratio, every 0.5 | Ratio, fine |
+|---|--------------------|---------------|--------------------|---------------|------------------|-------------|
+| 5 | 0.000639 at t=1.0 | 0.000810 at t=0.756 | 0.230395 at t=1.5 | 0.230661 at t=1.473 | 360 | 285 |
+| 7 | 0.002412 at t=1.0 | 0.002412 at t=0.997 | 0.431274 at t=2.0 | 0.431788 at t=2.038 | 179 | 179 |
+| 9 | 0.004744 at t=1.0 | 0.005211 at t=1.225 | 0.658190 at t=2.5 | 0.661418 at t=2.596 | 139 | 127 |
+
+At ε=0 the formula gives 0.232 at N=5 and 0.663 at N=9, read every 0.5; at
+N=7 it gives 0.434053 read every 0.5 and 0.434528 fine, 180 against the
+V-shape either way.
+N=11, 13 and 15 are read every 0.5 only.
+
+**The V-shape's sum of rates.** The V-shape carries 0.31, 0.47, 0.65 at
+N=5, 7, 9, the formula 0.25, 0.35, 0.45. Two plain ways give both the same
+sum, and they move the ratio in opposite directions (fine reading, ε=0.0001):
+the V-shape multiplied down to the formula's sum, which shrinks its steps to
+0.0081, 0.0074, 0.0069, gives 345, 228, 167; the V-shape with its steps of
+0.01 kept and every rate lowered by the same amount gives 224, 126, 80. The
+formula lifted to the V-shape's sum instead, against the V-shape as it is,
+gives 336, 216, 156.
+
+**The V-shape's step.** From |+⟩⊗N, equal rates on every site leave the
+chain a product at every time
+([J-Blind Receiver Classes, Class 3](../dynamics/J_BLIND_RECEIVER_CLASSES.md#class-3-starts-that-no-exchange-of-two-qubits-changes)),
+so its Sum-MI stays zero. As long as two neighbouring sites are a product
+with X-lengths x_a and x_b, a Heisenberg bond acts on them through the
+difference of the lengths alone, by that page's rule for a pair of letters:
+
+```
+[XX + YY + ZZ, x_a X_a + x_b X_b] = 2i (x_a − x_b)(Y_a Z_b − Z_a Y_b)
+[XX + YY + ZZ, X_a X_b] = 0
+```
+
+With the centre held at 0.05, as the V-shape is built, step and sum move
+together: for steps of 0.005, 0.01, 0.02, 0.04 the sum is 0.28, 0.31, 0.37,
+0.49 at N=5 and the ratio, read fine at ε=0.0001, is 1019, 285, 87, 30; at
+N=7 the sum is 0.41, 0.47, 0.59, 0.83 and the ratio 608, 179, 59, 23.
+
+**Which profile is the baseline.** The V-shape is one hand-designed profile.
+The gradient [0.03, 0.04, 0.05, 0.06, 0.07] of
+[γ as Signal](GAMMA_AS_SIGNAL.md), which carries the formula's own sum of
+0.25, creates 0.0067 at N=5, 10 times the V-shape read every 0.5 and 8
+times read fine; against it the formula's ratio at ε=0.0001 is 34.6 read every 0.5 and
+34.5 read fine.
+
+#### The optimizers and the formula
+
+At N=7 the Differential Evolution run could not reach the formula's profile.
+Its search kept the rates of sites 0 to 5 in [0.005, 0.20], and the rate of
+site 6, fixed by the sum 0.35, had to stay at or below 0.30. The formula's
+profile lies in that set only for ε ≥ 0.05/6 ≈ 0.0083, and at that ε it
+creates 0.265; at ε=0.001 its edge holds 0.344. The run stopped unconverged
+at 0.240. Inside its box the profile [0.005, 0.005, 0.005, 0.005, 0.005,
+0.025, 0.30] creates 0.300, and every shift of 0.001 from one site to another
+that the box allows from there lowers it. With the floor at 0.001 for the six
+free rates, their ceiling of 0.20 kept and no penalty above 0.30, the run
+with its other settings unchanged reaches 0.335 in its 30 generations. With 300 generations allowed it stops, still not converged, at 0.407574, beside the formula's 0.407596 at the same floor (ε=0.001); that is one seed at N=7. The Nelder-Mead run had the formula's profile at
+ε=0.001 in its allowed set (its only penalty was for a rate below 0.001) and
+reported convergence at 0.144 from its one start.
+
+From the formula's profile at ε=0.001, moving 0.001 of rate from the edge to
+any other site lowers the peak, at N=5 and at N=7. A global-optimum proof
+over all γ profiles is open. (Peaks read
+every 0.5; [sacrifice_zone_ratio.py](../../simulations/gamma/sacrifice_zone_ratio.py),
+[sacrifice_zone_ratio.txt](../../simulations/results/sacrifice_zone_ratio.txt),
+[sacrifice_zone_ratio_de.txt](../../simulations/results/sacrifice_zone_ratio_de.txt).)
 
 #### Beside the ENAQT literature
 
 The formula's terms are a fixed sum of rates, the start |+⟩⊗N and the peak
 Sum-MI the chain creates. Its factors (360×, 180×, 139×, 97×, 105×, 68×
-at N = 5, 7, 9, 11, 13, 15, ε→0 ideal) are ratios to the V-shaped profile,
-which carries a larger sum of rates than the formula's budget (the note
-on the V-shape under Results); they are not gains over any published
-figure. What the literature on noise-assisted
+at N = 5, 7, 9, 11, 13, 15) are ratios to the V-shaped profile,
+which carries a larger sum of rates than the formula's budget
+([what the ratio to the V-shape depends on](#what-the-ratio-to-the-v-shape-depends-on));
+they are not gains over any published figure. What the literature on noise-assisted
 transport does with dephasing rates per site, and for what target, is in
 the [Literature Review](../../docs/LITERATURE_REVIEW.md#environment-assisted-quantum-transport-enaqt),
 with the 2025 IBM coupling optimization beside it.
@@ -426,22 +531,25 @@ the highest singular value. This gave 6-10× improvement over V-shape.
 **Level 2: Optimizer (Test 7).** Numerical optimization broke the
 symmetric SVD structure and found that concentrating noise on one end
 (the "sacrifice zone") dramatically outperforms symmetric profiles.
-The optimizer found 60-100× improvement, but needed hours of computation
-and still got stuck in local minima.
+At N=7 the optimizers found 60-100× improvement over the V-shape in 34 and
+90 minutes and stopped short of the formula: Nelder-Mead where it reported
+convergence, Differential Evolution at its generation limit, in a search box
+whose largest rate was 0.30.
 
 **Level 3: Formula (Test 8).** Analytical testing revealed the optimum
 is trivially simple: ALL noise on ONE edge qubit, protect the rest.
 Edge beats center (2.2×) because edge qubits have only one neighbor,
-so sacrificing them destroys the least inter-qubit correlation. The
-formula gives 139-360× improvement at N=5-9 (68× by N=15) and needs
-one function evaluation.
+so sacrificing them destroys the least inter-qubit correlation. Against
+the V-shape the formula gives 139-360× at N=5-9 as Test 8 reads it (68× by
+N=15), and it needs one function evaluation.
 
 There is a pattern here that shows up across science: the most powerful
 solutions are often the most extreme ones. Not "a little more noise at
 the edges" (V-shape). Not "a balanced asymmetry" (SVD mode 2). The
 answer is the most radical version of the idea: *all* the noise on
 *one* qubit, *none* on the rest. The optimizer spent 90 minutes
-cautiously approaching this extreme. The formula walks straight to it.
+approaching this extreme inside a search box that ended short of it. The
+formula walks straight to it.
 
 ---
 
@@ -667,8 +775,8 @@ effect, not a small-signal perturbation.
 2. ~~Multi-mode optimization~~ **Done (Test 5).** Mode 2 wins; combinations don't help.
 3. ~~Spatially structured pulsing~~ **Done (Test 6).** Falsified. Temporal modulation adds nothing.
 4. ~~RK4 rewrite for N≥7~~ **Done.** C# profile evaluator: 2.9s at N=7 (5,900× vs Python expm).
-5. ~~N=9 optimization~~ **Done (Test 8).** Formula gives 139× vs V-shape. No optimizer needed.
-6. ~~Deep N=7 optimizer~~ **Done.** DE found 100×; formula found 180× in 3 seconds.
+5. ~~N=9 optimization~~ **Done (Test 8).** Formula gives 139× vs V-shape as Test 8 reads it. No optimizer needed.
+6. ~~Deep N=7 optimizer~~ **Done.** DE stopped at 0.240, the formula gives 0.434 (Test 8).
 7. ~~Sacrifice-zone theory~~ **Done (Test 8).** Trivial rule: all noise on one edge, protect the rest.
 8. ~~IBM hardware experiment~~ **Done.** Selective DD 1.4-3.2× (avg 2.0×) on ibm_torino. See [IBM Concentrator](../hardware/IBM_CONCENTRATOR.md). A/B test on uniform-T2 chain planned for April 9.
 9. **Bell-state initial condition:** Formula verified with |+⟩⊗N. Needs validation with Bell(0,1).

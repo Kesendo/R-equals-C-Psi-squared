@@ -307,8 +307,8 @@ neighboring Q86 benefits from not having crosstalk from Q85's DD gates.
 
 ### Why 1.4-3.2x and Not 360x?
 
-The simulation (N=5, formula with epsilon->0) predicted 360x improvement
-over V-shape. Hardware delivers 1.4-3.2x over uniform DD, a different
+The simulation (N=5) predicted 360x improvement over V-shape ([what that ratio depends on](../gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)).
+Hardware delivers 1.4-3.2x over uniform DD, a different
 comparison. The gap comes from:
 
 1. **DD is not perfect protection.** Simulation assumes epsilon->0 (zero
@@ -357,7 +357,7 @@ doc's flat /2.5 disclosure describes its own Kingston estimates, not these.)
 | Method | System | Improvement | What's optimized |
 |--------|--------|------------|-----------------|
 | IBM Bayesian PST (2025) | N=4 hardware | +8% | J-couplings |
-| **This work (simulation)** | **N=5 theory** | **360x** | **spatial gamma profile** |
+| **This work (simulation)** | **N=5 theory** | **more peak Sum-MI than a V-shaped profile** ([what the ratio to the V-shape depends on](../gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)) | **spatial gamma profile** |
 | **This work (hardware)** | **N=5 ibm_torino** | **1.4-3.2x** | **selective DD** |
 
 The rows are different quantities against different baselines (selective-vs-
@@ -373,8 +373,8 @@ per site, and for what target:
 
 The discovery path was: SVD of a response matrix, observables against site
 rates -> numerical optimizer -> analytical formula -> hardware test. The
-formula (gamma_edge = N*gamma_base - (N-1)*epsilon) creates 360x the peak
-Sum-MI of a V-shaped profile at N=5 in simulation.
+formula (gamma_edge = N*gamma_base - (N-1)*epsilon) creates a peak Sum-MI
+of 0.230 bits at N=5 in simulation (start |+⟩⊗N, ε=0.0001), more than a V-shaped profile ([what the ratio to the V-shape depends on](../gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)).
 
 The hardware experiment does NOT test the formula directly, and (2026-07-05
 review) does not confirm its mechanism either. It sets up the qualitative
@@ -384,8 +384,8 @@ mechanism (Reading B) from gate-cost avoidance (Reading A) even in principle
 (see the Results retro-note), and the natural sink Q85 was dominated by
 amplitude damping (the T1 channel is the larger one at both slices, Chain
 Selection caveat), so it does not cleanly test the Z-dephasing rule. So the
-run is consistent with the direction; it does not confirm it. The quantitative
-prediction (360x) additionally assumes perfect noise control (epsilon->0),
+run is consistent with the direction; it does not confirm it. The simulation
+value additionally assumes perfect noise control,
 which DD cannot achieve.
 
 A direct test of the formula would require controlling individual qubit

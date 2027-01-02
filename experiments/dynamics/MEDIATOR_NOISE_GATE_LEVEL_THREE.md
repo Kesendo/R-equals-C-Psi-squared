@@ -133,8 +133,8 @@ different Σγ".
 It confirms the N=5 polarity datum and agrees with THE_OTHER_SIDE §22; what was
 open is the N=11 behaviour, which is this page.
 
-**Grid conventions exist but drift.** `experiments/gamma/RESONANT_RETURN.md` lines 61 to
-67 is a labelled metric note naming both conventions in use ("Sum_MI@5", measured
+**Grid conventions exist but drift.** `experiments/gamma/RESONANT_RETURN.md` lines 86 to
+95 is a labelled metric note naming both conventions in use ("Sum_MI@5", measured
 at fixed t = 5.0, against "Peak Sum_MI", the maximum over all t > 0, with "Peak
 values are always higher"), and RECEIVER_VS_GAMMA_SACRIFICE line 27 states its
 grid in prose. What does not exist is a pinned convention: `docs/GLOSSARY.md`

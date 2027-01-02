@@ -175,11 +175,11 @@ original CΨ complex. See
 
 ### 5. Sacrifice-zone formula has known limitations
 
-The ε→0 single-edge-sacrifice formula produced the following
-ideal-simulation gains in peak created nearest-neighbour Sum-MI relative
-to the corresponding V-shape baseline profile for N=5,7,9,11,13,15:
-360×, 180×, 139×, 97×, 105×, 68×. But:
-- The trend is broadly downward with N, with a non-monotone N=13 point
+The ε→0 single-edge-sacrifice formula creates, in the ideal simulation, a
+higher peak nearest-neighbour Sum-MI than the corresponding V-shape
+baseline profile for N=5,7,9,11,13,15. But:
+- By how much depends on how the peak is read and on the V-shape's sum and
+  step; read every 0.5 time units, the ratio of the two peaks falls from N = 5 to N = 15 with one rise at N = 13 ([what the ratio to the V-shape depends on](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on))
 - No formal proof of optimality
 - One Torino run on one 5-qubit chain gives five time-point contrasts from
   1.4× to 3.2× (average 2.0×); the ratio sizes are floor-sensitive, and
@@ -197,7 +197,7 @@ to the corresponding V-shape baseline profile for N=5,7,9,11,13,15:
 specified simulation metric: the peak nearest-neighbour mutual
 information created above its initial value. That is not yet a proof of
 longer lifetime, protected end-to-end transfer, or optimality. One Torino run
-shows a smaller but positive contrast at its five tested time points; it is
+shows a positive contrast at its five tested time points; it is
 not a replication claim.
 
 See [Resonant Return](../experiments/gamma/RESONANT_RETURN.md),
@@ -329,7 +329,7 @@ philosophical. We try never to confuse these categories.
 | Category | Examples |
 |---|---|
 | **Proven** (algebra + proof) | ¼ boundary, Mandelbrot equivalence, palindromic symmetry (Π operator), topology-independence, Pauli weight complementarity, Frobenius orthogonality of oscillation and cooling blocks at N=2 and its exact loss for N>2 under uniform local Z-dephasing and a nonzero shadow-balanced bond Hamiltonian, uniform-rate Absorption Theorem Re(λ) = −2γ⟨n_XY⟩ (site-weighted form for profiles) |
-| **Verified** (simulation, reproducible) | 87,376 eigenvalues paired (one spectrum per size, N = 2 to 8), QST star at γ = 0.05: 0.886 with 2:1 bonds and the others waiting in \|0⟩, above the uniform chains of three to five qubits with bonds of 1 prepared the same way, and 0.958 with equal bonds and a waiting singlet, XOR space filter, ε→0 sacrifice-zone gains 68-360× versus the corresponding V-shape baselines on the stated peak-created-Sum-MI metric, cockpit first-3-PC coverage 91.9-99.0% over 8-9 standardized features in eight `center_bell` configurations for N=5-11 |
+| **Verified** (simulation, reproducible) | 87,376 eigenvalues paired (one spectrum per size, N = 2 to 8), QST star at γ = 0.05: 0.886 with 2:1 bonds and the others waiting in \|0⟩, above the uniform chains of three to five qubits with bonds of 1 prepared the same way, and 0.958 with equal bonds and a waiting singlet, XOR space filter, ε→0 sacrifice-zone gains at odd N = 5 to 15 versus the corresponding V-shape baselines on the stated peak-created-Sum-MI metric, cockpit first-3-PC coverage 91.9-99.0% over 8-9 standardized features in eight `center_bell` configurations for N=5-11 |
 | **Hardware-confirmed** | CΨ crossings: Q52 qualitative (9.1% timing offset), Q80 within 1.9%; the concentrator's site-resolved dephasing contrast on Kingston (sign only); T2* of one qubit (Q80) read 58% higher six days later |
 | **Argued** (plausible, not proven) | Measurement = crossing ¼, Mandelbrot boundary as route catalog |
 | **Unverified** (could not reproduce) | t_coh ~ N scaling |

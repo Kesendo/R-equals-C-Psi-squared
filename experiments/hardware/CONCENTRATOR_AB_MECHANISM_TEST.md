@@ -15,7 +15,7 @@ classical-mixing artifact of the frozen K=16 sink at the two partial doses (the
 trap: a frozen phase-path construction at partial dose is mostly shared
 classical randomness, not a dephasing channel; the ceiling construction is
 channel-dominated); (2) created MI measures TRANSPORT, not protection, and the
-arc's own 139-360× headline is a peak created-MI figure whose "protection" label
+arc's own [headline ratio to a V-shaped profile](../gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on) is a peak created-MI figure whose "protection" label
 was this arc's error (Downgrade 2); (3) the sibling March run's audit caught
 that its "natural concentrator" Q85 was ~93% amplitude damping (T₁), outside the
 Z-dephasing theorem's scope, so that run does not validate the mechanism either
@@ -632,7 +632,7 @@ large MI is better?" We do not, and the question reaches further than these
 runs. The 139-360× headline of [Resonant Return](../gamma/RESONANT_RETURN.md) is a
 PEAK CREATED-MI ratio (its "Formula vs Optimizers" table's Peak SumMI column:
 0.230 vs 0.000639 at N = 5; |+⟩^⊗N initial state, where the uniform profile
-gives Sum-MI ≡ 0); the formula was derived by maximizing the Mode-2 TRANSPORT
+gives Sum-MI ≡ 0; [what the ratio to the V-shape depends on](../gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)); the formula was derived by maximizing the Mode-2 TRANSPORT
 projection, and no interior-coherence-lifetime figure was ever computed
 anywhere in this arc (the "rings far longer" reading entered in
 [Inside/Outside the Sacrifice Zone](../../docs/INSIDE_OUTSIDE_THE_SACRIFICE_ZONE.md)
@@ -724,10 +724,10 @@ construction's classical mixing, and none of it is evidence that the
 concentrator mechanism protects anything.
 
 **What stands, restated with the corrected label:** the simulation result
-stands AS A TRANSPORT RESULT: under true Lindblad profiles at a fixed budget,
-the concentrated profile creates more peak summed nearest-neighbour MI (360× at
-N=5, declining with N to ~63× by N=15) than the
-V-profile ([Resonant Return](../gamma/RESONANT_RETURN.md)); Downgrade 1 does not touch
+stands AS A TRANSPORT RESULT: under true Lindblad profiles,
+the concentrated profile creates more peak summed nearest-neighbour MI than the
+V-profile at odd N = 5 to 15
+([Resonant Return: what the ratio depends on](../gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)); Downgrade 1 does not touch
 it (the sim used true channels, not the frozen construction). The March
 natural-sink run's 5-of-5 Sum-MI ordering stands as recorded, with its
 bias-floor and attribution caveats ([IBM Concentrator](IBM_CONCENTRATOR.md)).

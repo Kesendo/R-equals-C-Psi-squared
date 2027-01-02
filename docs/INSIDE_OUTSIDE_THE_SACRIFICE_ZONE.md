@@ -16,10 +16,10 @@ is their ratio; the **fold regime** is Q ≈ 1, where the longest-lived coherenc
 
 Take a chain of qubits and dephase it *non-uniformly*: pile the noise onto one edge qubit (high γ
 there) and protect the interior (low γ everywhere else). The interior then sits at the fold. The
-improvement is large and has an analytic form: 360× at N=5, declining with N
-(139× at N=9, ~63× by N=15), measured against a smoothly graded "V-shaped" γ-profile
-([`experiments/gamma/RESONANT_RETURN.md`](../experiments/gamma/RESONANT_RETURN.md)). Label note (2026-07-05):
-that figure is PEAK CREATED nearest-neighbour MI (Sum-MI), a transport metric (the source maximizes
+profile has an analytic form, and in simulation at odd N = 5 to 15 it creates more peak Sum-MI than a smoothly graded "V-shaped" γ-profile; by
+how much depends on how the peak is read and on that profile's sum and step
+([what the ratio to the V-shape depends on](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)). Label note (2026-07-05):
+what is compared is PEAK CREATED nearest-neighbour MI (Sum-MI), a transport metric (the source maximizes
 Sum-MI, summed over adjacent pairs including the edge pair, so not purely interior); this
 paragraph's earlier "rings far longer than under uniform noise" was a lifetime reading the arc
 never computed, and that mislabel propagated until the A-vs-B reckoning caught it
@@ -35,7 +35,7 @@ early and falls off after the peak). See [`experiments/hardware/IBM_CONCENTRATOR
 
 What the 2026-07-05 mechanism test then settled, and what it did not: the improvement above is real,
 but its two readings are not yet separated. The *mode-level* concentration mechanism is exact and
-theorem-grounded (the Absorption Theorem, below); the 360×-at-N=5 figure is a *transport* number (peak
+theorem-grounded (the Absorption Theorem, below); the simulation result is a *transport* number (peak
 created nearest-neighbour MI), not a coherence lifetime; and whether the *hardware* advantage is this mechanism
 (Reading B) or simply the gate-cost of decoupling a bad qubit (Reading A) stays open. The
 engineered-sink test refuted only "injected noise strictly removes signal", nothing more
@@ -89,8 +89,8 @@ proven. Reporting the refuted attempt is the point: it is why the surviving clai
 - **Proven (analytic, Tier 1):** the *mode-level* concentration mechanism, the Absorption Theorem
   `Re(λ) = −2γ·⟨n_XY⟩`: loading the edge places the interior modes at the fold. Established physics in
   the repo, not new here.
-- **Established in simulation:** the improvement (360× at N=5, declining with N to ~63× by N=15), now
-  read correctly as a *transport* metric (peak created nearest-neighbour MI), not a coherence lifetime.
+- **Established in simulation:** more peak created nearest-neighbour MI than the V-shaped profile at odd N = 5 to 15,
+  a *transport* metric, not a coherence lifetime.
 - **Measured on hardware:** the selective-vs-uniform Sum-MI ordering (5 of 5 time points, ibm_torino;
   single run, no error bars, the ratio size floor-caveated). Caveat: the natural sink there (Q85) was
   ~93% amplitude damping (T₁-limited), a channel the Z-dephasing theorem does not cover, so that run

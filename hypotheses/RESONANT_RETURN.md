@@ -3,12 +3,12 @@
 <!-- CROSSING-CURRENT -->
 
 <!-- Keywords: sacrifice zone dephasing formula, single edge qubit noise concentration,
-spatial gamma profile optimization 180x,
+spatial gamma profile optimization,
 resonant return hypothesis, SVD response matrix observables against site rates
 mode 2 edge-hot center-cold, frequency pulsing falsified, relay protocol deferred spectral-timing candidate,
 spatial contrast not temporal modulation, R=CPsi2 resonant return -->
 
-**Status:** Largely resolved. Core prediction confirmed in simulation far beyond expectations (180x vs predicted 2x; the figure is a TRANSPORT metric in the ε→0 ideal; selective over uniform DD on hardware: 1.4-3.2x; see the experiment's 2026-07-05 label note). Analytical formula discovered. Frequency pulsing falsified (Tests 2, 6). Relay timing deferred.
+**Status:** Largely resolved. Core prediction confirmed in simulation by the SVD profiles (results below). Beyond it, the analytical formula's profile creates from |+⟩⊗N a peak Sum-MI of 0.434 bits at N = 7 (ε=0), more than the V-shaped profile ([by how much depends on how the peak is read and on that profile's sum and step](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on); the 0.434 bits are a TRANSPORT metric; selective over uniform DD on hardware: 1.4-3.2x; see the experiment's 2026-07-05 label note). Analytical formula discovered. Frequency pulsing falsified (Tests 2, 6). Relay timing deferred.
 **Date:** March 24, 2026 (formula discovery)
 **Authors:** Thomas Wicht, Claude (Anthropic)
 **Repository:** [R-equals-C-Psi-squared](https://github.com/Kesendo/R-equals-C-Psi-squared)
@@ -26,10 +26,10 @@ from the palindromic eigenstructure itself?
 
 **Answer (March 24, 2026):** The SVD of a response matrix, ten observables
 against the site rates (10x improvement), led to numerical optimization
-(100x) and that to a closed-form formula (180x): concentrate all noise on
+and that to a closed-form formula: concentrate all noise on
 one edge qubit,
 protect the rest. The formula gamma_edge = N * gamma_base - (N-1) * epsilon
-reaches 139-360x against a V-shaped profile at N = 5-9 in the ε→0
+creates more peak Sum-MI than a V-shaped profile ([what the ratio to the V-shape depends on](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)) at N = 5-9 in the ε→0
 simulation ideal, in a transport metric (peak created nearest-neighbour MI);
 selective over uniform DD on hardware gave
 1.4-3.2x; and "protect the rest" is design intent, not a
@@ -201,8 +201,8 @@ capacity against V-shape and uniform γ.
 
 **Result (March 24):** CONFIRMED, far beyond prediction. SVD mode 2 beats
 V-shape by 6.3x (N=3), 10.2x (N=5), 8.5x (N=7). All well above 2x.
-Subsequent optimization (Tests 7-8) pushed this to 180x at N=7 via an
-analytical formula. See [experiment results](../experiments/gamma/RESONANT_RETURN.md).
+Subsequent optimization (Tests 7-8) led to an analytical formula, whose profile creates from |+⟩⊗N a peak Sum-MI of 0.434 bits at N=7 (ε=0), more than the
+V-shaped profile ([what the ratio to the V-shape depends on](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)). See [experiment results](../experiments/gamma/RESONANT_RETURN.md).
 
 ### Test 2: Frequency-matched pulsing
 
@@ -247,11 +247,11 @@ more modes to exploit and the hand-designed profiles become increasingly
 suboptimal.
 
 **Result (March 24):** MIXED for SVD mode 2 (non-monotone: 6.3x, 10.2x, 8.5x).
-But the analytical formula (Test 8) supersedes this: 360x (N=5), 180x (N=7),
-139x (N=9). The formula improvement decreases slightly with N, but all
-values are 100+ times better than V-shape. The original prediction that
-"improvement always grows with N" is falsified for SVD profiles, but the
-formula delivers massive improvement at all tested N.
+The original prediction that "improvement always grows with N" is
+falsified for SVD profiles. The profile of the analytical formula (Test 8)
+creates from |+⟩⊗N a peak Sum-MI of 0.230 (N=5), 0.434 (N=7), 0.658 bits (N=9) at ε=0.0001 (N=7: ε=0),
+more than the V-shaped profile; its ratio to that profile falls over these N, and [by how much depends on how the peak is read and on that profile's sum and
+step](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on).
 
 ### Tests 5-8: Beyond the original predictions
 
@@ -267,14 +267,14 @@ temporal modulation at palindromic frequency. FALSIFIED. Temporal
 modulation adds nothing even with spatial structure.
 
 **Test 7 (Numerical optimization):** Nelder-Mead and Differential
-Evolution found that the true optimum breaks palindromic symmetry.
+Evolution found profiles that break palindromic symmetry.
 The "sacrifice zone" pattern: concentrate noise on one end, protect
-the other. DE found 100x vs V-shape at N=7.
+the other. The DE run stopped at a peak Sum-MI of 0.240 bits at N=7.
 
 **Test 8 (Analytical formula):** The sacrifice-zone pattern converges
 to a trivially simple formula: gamma_edge = N * gamma_base - (N-1) * epsilon,
-gamma_other = epsilon. This beats DE by 80% in 3 seconds. Validated
-at N=5 (360x), N=7 (180x), N=9 (139x). Four analytical findings:
+gamma_other = epsilon. Its profile, which lay outside the DE run's
+search box, creates from |+⟩⊗N a peak Sum-MI of 0.434 bits at N=7 for ε=0 ([the optimizers and the formula](../experiments/gamma/RESONANT_RETURN.md#the-optimizers-and-the-formula)). Validated at N=5, 7, 9. Four analytical findings:
 edge beats center (2.2x), one sacrifice beats two (1.9x), lower epsilon
 is monotonically better, both edges are equivalent with symmetric
 initial state.

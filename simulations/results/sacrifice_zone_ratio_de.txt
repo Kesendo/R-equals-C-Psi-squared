@@ -1,0 +1,13 @@
+The Differential Evolution run of simulations/resonant_return_v4_global.py on this file's copy of its figure of merit
+(best1bin, popsize 15, tol 1e-6, mutation (0.5, 1.5), recombination 0.8, seed 42, init sobol, N = 7, sum 0.35)
+   as committed: six rates in [0.005, 0.20], penalty below 0.001 or above 0.30
+      generations allowed 30, evaluations 3975 (of them penalties 1993), Maximum number of iterations has been exceeded.
+      best 0.240436 at [0.008699, 0.011455, 0.007462, 0.007529, 0.006513, 0.029558, 0.278783]   [907 s]
+      the committed run, in its number of evaluations, its best value and its profile
+   floor 0.001 for the six free rates, no penalty above 0.30
+      generations allowed 30, evaluations 3975 (of them penalties 1955), Maximum number of iterations has been exceeded.
+      best 0.334919 at [0.001186, 0.001381, 0.006738, 0.007525, 0.010114, 0.002102, 0.320953]   [1074 s]
+   the same, ten times the generations
+      generations allowed 300, evaluations 38535 (of them penalties 7304), Maximum number of iterations has been exceeded.
+      best 0.407574 at [0.001, 0.001001, 0.001, 0.001, 0.001004, 0.001003, 0.343991]   [11778 s]
+   the formula at the same floor, eps = 0.001: 0.407596

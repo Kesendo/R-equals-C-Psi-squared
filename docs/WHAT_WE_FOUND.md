@@ -368,22 +368,22 @@ that the edge carries no information or that dephasing literally protects the
 interior. Other objectives differ: the fixed-total point-to-point comparison in
 [Gamma Control](../experiments/gamma/GAMMA_CONTROL.md) favours a centre placement.
 
-The results (peak created Sum-MI, a transport metric; sim ε→0 ideal; selective over uniform DD on hardware: 1.4-3.2x, a different comparison), validated with a [C# numerical solver](../compute/):
+The results (peak created Sum-MI from the start |+⟩⊗N, a transport metric; sim at ε=0.0001, 7 qubits at ε=0; selective over uniform DD on hardware: 1.4-3.2x), validated with a [C# numerical solver](../compute/):
 
-| Chain length | Improvement vs hand-designed profile | Compute time |
-|-------------|-------------------------------------|-------------|
-| 5 qubits | 360x | 1 second |
-| 7 qubits | 180x | 3 seconds |
-| 9 qubits | 139x | 30 seconds |
+| Chain length | Peak Sum-MI, formula (bits) | Compute time |
+|-------------|----------------------------|-------------|
+| 5 qubits | 0.230 | 1 second |
+| 7 qubits | 0.434 | 3 seconds |
+| 9 qubits | 0.658 | 30 seconds |
 
-The factor falls with chain length, not monotonically: 97x, 105x and 68x at
-11, 13 and 15 qubits.
+At 15 qubits the formula's peak Sum-MI is 1.407 bits. The hand-designed
+V-shaped profile creates less ([what the ratio to the V-shape depends on](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)).
 
-For comparison: the best numerical optimizer (Differential Evolution,
-3975 evaluations, 90 minutes of computation) found 100x at 7 qubits.
-The formula found 180x in 3 seconds. It is not an approximation of the
-optimizer's result; it is the structure the optimizer was converging toward
-but never reached.
+For comparison: the numerical optimizer (Differential Evolution,
+3975 evaluations) stopped at 0.240 at
+7 qubits. The formula's profile lay
+outside that run's search box
+([the optimizers and the formula](../experiments/gamma/RESONANT_RETURN.md#the-optimizers-and-the-formula)).
 
 The relation to prior spatial-noise optimization is surveyed in the
 [Literature Review](LITERATURE_REVIEW.md); the repo's result is the stated
@@ -392,7 +392,7 @@ finite design rule and hardware comparison, not a priority claim.
 The discovery path was: SVD analysis of a response matrix, ten observables
 against the site rates
 ([10x improvement](../experiments/gamma/RESONANT_RETURN.md)), led to numerical
-optimization (100x) led to analytical insight (180x). Each step was
+optimization, which led to analytical insight. Each step was
 necessary for the next.
 
 For the full data and discovery path, see
@@ -580,7 +580,7 @@ What survives even without the philosophy:
 - A [proven palindromic symmetry](proofs/MIRROR_SYMMETRY_PROOF.md) for the stated Heisenberg/XXZ graph family under local Z-dephasing
 - An eigenmode-local [absorption law](proofs/PROOF_ABSORPTION_THEOREM.md), with state lifetimes left to explicit preparation/readout trajectories
 - A concrete rule for [quantum state transfer](../experiments/dynamics/QST_BRIDGE.md): the couplings and the preparation of the waiting qubits are chosen together
-- An edge-heavy [spatial-noise profile](../experiments/gamma/RESONANT_RETURN.md) with 139-360x improvement in peak created Sum-MI against selected epsilon-floor simulation baselines (selective over uniform DD on hardware: 1.4-3.2x, a different comparison)
+- An edge-heavy [spatial-noise profile](../experiments/gamma/RESONANT_RETURN.md) that creates more peak Sum-MI in simulation than a V-shaped profile (selective over uniform DD on hardware: 1.4-3.2x, a different comparison)
 - A clean classification of how different metrics behave under decoherence
 - Specific, quantified conditions for when quantum correlations can [pass through a shared mediator](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md)
 - A sharp distinction between [measurement and noise](../experiments/crossing/STAR_TOPOLOGY_OBSERVERS.md) in their effect on third-party connections
@@ -777,8 +777,8 @@ squaring this operator-count ratio.
 
 ### The concentrator is an objective-specific profile
 
-The large simulation ratios are for peak created Sum-MI in an epsilon-floor
-limit; the hardware comparison is smaller and time-dependent. The result does
+The simulation result is for peak created Sum-MI in an epsilon-floor
+limit; the hardware comparison is time-dependent. The result does
 not say that the loaded edge carries nothing needed, that an interior operates
 at the CΨ fold, or that a protein shell implements the same channel.
 ([Resonant Return](../experiments/gamma/RESONANT_RETURN.md))
@@ -821,8 +821,8 @@ W sit on it: GHZ entirely in the fastest corner, W nowhere near it.
 **If you think about engineering and applications:**
 [QST Bridge](../experiments/dynamics/QST_BRIDGE.md) compares star and chains as
 channels for a quantum state. [Resonant Return](../experiments/gamma/RESONANT_RETURN.md) is the
-concentrator formula: 139-360x more peak created mutual information than a
-V-shaped profile at 5 to 9 qubits in simulation, falling to 68x at 15.
+concentrator formula: more peak created mutual information than a
+V-shaped profile at 5 to 9 qubits in simulation.
 
 **If the biology connection draws you in:**
 [Neural palindrome](neural/README.md) separates the conditional matrix
@@ -862,7 +862,7 @@ cathode atmosphere does the doubling)
 
 Three months later, the same structural principle appeared in quantum
 mechanics: separating the noise spatially (concentrator formula) raises the
-peak mutual information a chain creates by 139-360x over a V-shaped profile
+peak mutual information a chain creates above that of a V-shaped profile
 in simulation. Both are
 instances of "spatial separation
 beats uniform compromise." The first optimization was electrochemistry.

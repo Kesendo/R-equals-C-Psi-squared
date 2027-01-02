@@ -45,7 +45,7 @@ lens. The funnel of the ear. Not a shield. An adapter.
 ## What this document is about
 
 The [concentrator formula](../gamma/RESONANT_RETURN.md) concentrates dephasing
-on one edge qubit, achieving a 139-360× improvement in mutual information in simulation (ε→0 ideal; selective over uniform DD on hardware: 1.4-3.2×, see IBM_CONCENTRATOR).
+on one edge qubit. From |+⟩⊗N its profile creates a peak Sum-MI of 0.230 bits at N=5 and 0.658 at N=9 in simulation (ε=0.0001; [what its ratio to a V-shaped profile depends on](../gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on); selective over uniform DD on hardware: 1.4-3.2×, see IBM_CONCENTRATOR).
 The [optical cavity analysis](OPTICAL_CAVITY_ANALYSIS.md) read the
 chain as a Fabry-Perot cavity (two mirrors facing each other, light
 bouncing between them), which holds in part. This document tests whether the concentrator
@@ -263,7 +263,7 @@ the cavity." Coupling implies function. Illumination implies input. The
 edge qubit is not a shield. It is the surface where light enters the
 instrument.
 
-The 360× simulation improvement (peak created Sum-MI, ε→0 ideal; selective over uniform DD on hardware: 1.4-3.2×) is not "less damage." It is "better resonance."
+The simulation improvement in Sum-MI (peak created, ε→0 ideal; [what the ratio to the V-shape depends on](../gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on); selective over uniform DD on hardware: 1.4-3.2×) is not "less damage." It is "better resonance."
 The same light, entering through a matched surface instead of a raw
 edge, rings 7x longer (Q_max at N=6). Not in quite the same standing
 waves: the profile turns them slightly as well (Result 3).

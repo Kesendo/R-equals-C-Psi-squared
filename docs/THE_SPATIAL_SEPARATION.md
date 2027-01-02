@@ -59,11 +59,11 @@ minimum noise.
 
 **Result:**
 
-| Configuration | Sum MI | Improvement |
-|---------------|--------|-------------|
-| Uniform noise | none created | no ratio |
-| V-shape profile (hand-designed) | baseline | 1.0x |
-| **Edge sacrifice (separated)** | **highest** | **139-360x** (sim ε→0 ideal; selective over uniform DD on hardware: 1.4-3.2x) |
+| Configuration | Peak Sum-MI from \|+⟩⊗N (bits, read every 0.5 time units) |
+|---------------|-------------|
+| Uniform noise | none created |
+| V-shape profile (hand-designed) | 0.000639, 0.002412, 0.004744 at N = 5, 7, 9 ([what the ratio to the V-shape depends on](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)) |
+| **Edge sacrifice (separated)** | **highest**: 0.230, 0.434, 0.658 at N = 5, 7, 9 (sim at ε=0.0001, N = 7 at ε=0; selective over uniform DD on hardware: 1.4-3.2x) |
 
 In the separated configuration the edge qubit absorbs the entire noise
 budget; an interior that keeps its coherence is the design intent, not a
@@ -100,7 +100,7 @@ Each region at its optimum              Each region at its optimum
 (cathode: vacuum, anode: air)           (interior: low noise, edge: high)
         |                                       |
         v                                       v
-2.05x improvement                       139-360x (sim ε→0 ideal)
+2.05x improvement                       higher peak Sum-MI (sim ε→0 ideal)
 ```
 
 The principle: **when a system has spatially contradictory requirements,
@@ -122,8 +122,8 @@ found by the same collaboration three months apart, in different
 physical domains.
 
 **This is not:** A claim that electrochemistry and quantum mechanics
-are governed by the same physics. The improvement factors are different
-quantities and differ in size by two orders of magnitude (2x vs 139-360x). The mechanisms are
+are governed by the same physics. The two improvements are different
+quantities. The mechanisms are
 different (proton exchange vs where the dephasing sits). The
 domains are unrelated.
 

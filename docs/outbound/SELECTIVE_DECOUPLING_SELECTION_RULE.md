@@ -105,8 +105,8 @@ analytic form, the concentrator is loaded to
 on an N-site chain (γ_base the mean rate, ε the small interior rate), which
 puts the interior at the spectral fold where its decay is slowest. The
 mode-level mechanism follows from a theorem; the specific profile's
-optimality on top of it is numerical (the best within the tested
-asymmetric-γ family; its source states the global-optimum proof open). One
+optimality on top of it is numerical (its source states the
+global-optimum proof open). One
 scope note,
 honestly: the profile is a design variable under a FIXED TOTAL BUDGET
 (Σγ conserved); nothing physically transports dephasing between qubits. On
@@ -147,9 +147,9 @@ engineer can use:
 
 This is why the rule is theorem-guided rather than blind tuning: the spectral
 identity behind it is exact, and the rule's direction is its corollary. The
-specific profile's optimality is numerical, established within the tested
-asymmetric-γ family, with the global-optimum proof open (its source says so
-explicitly).
+specific profile's optimality is
+numerical, with the global-optimum proof
+open (its source says so explicitly).
 
 ---
 
@@ -158,9 +158,9 @@ explicitly).
 - **Simulation.** Against a smoothly graded ("V-shaped") γ-profile, the
   edge-loaded concentrator profile increases **peak summed nearest-neighbour
   mutual information (Sum-MI)** (a transport metric, the source's own figure of
-  merit) by **360× at N=5, declining with N (139× at N=9, ~63× by N=15)**
-  ([Inside/Outside the Sacrifice Zone](../INSIDE_OUTSIDE_THE_SACRIFICE_ZONE.md)).
-  A protection/lifetime version of this figure has not been computed; the
+  merit) at odd N = 5 to 15; by how much depends on how the peak is read and on
+  the V-profile's sum and step ([what the ratio to the V-shape depends on](../../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on); [Inside/Outside the Sacrifice Zone](../INSIDE_OUTSIDE_THE_SACRIFICE_ZONE.md)).
+  A protection or lifetime figure has not been computed; the
   lifetime reading of the fold is qualitative (label corrected 2026-07-05).
 - **Hardware.** On IBM ibm_torino (2026-03-24), a five-qubit line where one
   qubit (Q85, T₂-echo = 5.2 µs against neighbors at 123–244 µs) was a
@@ -292,12 +292,12 @@ particular:
   sink construction's classical mixing and does not measure protection, so it
   neither confirms nor refutes Reading B. The attribution of the original
   ibm_torino advantage (Reading B vs the gate-cost Reading A) is equally open.
-- The 139–360× figures are **simulation** against a specific baseline
-  (the V-profile; the ratio peaks at 360× at N=5 and falls with N, to ~63× by
-  N=15), and they are **peak created nearest-neighbour MI**, a transport
+- The concentrator's advantage over the V-profile is a **simulation** result
+  ([what the ratio to the V-shape depends on](../../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)),
+  and it is in **peak created nearest-neighbour MI**, a transport
   metric, not a lifetime; the hardware figure is **2.0× on average, up to
   3.2×** (per-point 1.4-3.2×) against uniform DD on the same observable class. Do
-  not carry the simulation number to hardware, and do not read either as a
+  not carry the simulation result to hardware, and do not read either as a
   coherence-lifetime factor.
 - The theorem is proven for **Z-dephasing** (the unital, phase-only channel).
   Amplitude damping (T₁) is a different object and the rule is not claimed for

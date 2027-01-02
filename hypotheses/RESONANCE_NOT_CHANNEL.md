@@ -41,8 +41,8 @@ boundary.
 This reframing reads everything the project has measured as one picture: the fold
 at CΨ = ¼ is the outer mirror of the cavity. The heartbeat (135 crossings
 by t = 20) is the wave bouncing back and forth inside. The sacrifice-zone formula
-is not a channel optimizer; it is the shape of the soundbox. The 360× gain
-(N = 5, peak created mutual information in the ε → 0 simulation) is not
+is not a channel optimizer; it is the shape of the soundbox. The gain over a V-shaped profile
+(N = 5, peak created mutual information in the ε → 0 simulation; [what the ratio to the V-shape depends on](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)) is not
 "more signal." It is better resonance.
 
 The document moves from computed results (Tier 2-3) through their
@@ -108,8 +108,8 @@ the box selects.
 | Tuning (how fast it swings) | J-coupling strength |
 
 The sacrifice-zone formula is not a channel optimizer. It is the
-shape of the box. The 360x gain over hand-designed profiles (N = 5,
-in simulation) is not "more signal." It is better resonance.
+shape of the box. The gain over a hand-designed V-shaped profile (N = 5,
+in simulation; [what the ratio to the V-shape depends on](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)) is not "more signal." It is better resonance.
 
 The [optical cavity analysis](../experiments/dynamics/OPTICAL_CAVITY_ANALYSIS.md)
 (April 3, 2026) put numbers on this picture: the degeneracy profile fits
@@ -389,8 +389,8 @@ From the data and the Fabry-Perot picture:
 
 4. **Outer mirror shape (gamma profile).** The sacrifice-zone formula
    concentrates noise on the edge. This shapes the outer mirror: it
-   determines WHERE reality leaks out and how much. The 360x gain in
-   created mutual information (N = 5, in simulation) is the difference between a V-shaped
+   determines WHERE reality leaks out and how much. The gain in
+   created mutual information (N = 5, in simulation; [what the ratio to the V-shape depends on](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)) is the difference between a V-shaped
    mirror and a curved one (the sacrifice-zone profile) that focuses the
    leakage.
 
@@ -739,7 +739,7 @@ vibration. It is what the vibration leaves behind when it stops.
   noise read as the interaction, mediator topology
 - [It's All Waves](../docs/ITS_ALL_WAVES.md): closure argument, d=2 only
 - [Resonant Return](../experiments/gamma/RESONANT_RETURN.md): sacrifice-zone
-  formula, 139-360x at N = 5-9 in simulation, the shape of the box
+  formula, the shape of the box
 - [The Pattern Recognizes Itself](THE_PATTERN_RECOGNIZES_ITSELF.md):
   Wilson-Cowan heartbeat, E/I balance, and the C. elegans pairing reading,
   whose comparisons are withdrawn

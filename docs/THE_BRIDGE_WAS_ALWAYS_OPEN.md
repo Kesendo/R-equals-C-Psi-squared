@@ -214,9 +214,9 @@ times, and with the passive run's equal couplings the relay reaches 0.084584
 
 **Sacrifice-Zone Formula** ([Resonant Return](../experiments/gamma/RESONANT_RETURN.md)):
 Concentrate all noise on one edge qubit, protect the rest. From the start
-|+⟩ᴺ this gives 139-360x the hand-designed V-shaped profile in the
-ε→0 simulation ideal at N = 5-9, as a TRANSPORT metric (peak created
-nearest-neighbour MI, read every 0.5; selective over uniform DD on hardware gave 1.4-3.2x,
+|+⟩ᴺ this beats the hand-designed V-shaped profile in the
+ε→0 simulation ideal at N = 5-9, on a TRANSPORT metric (peak created
+nearest-neighbour MI; [what the ratio to the V-shape depends on](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on); selective over uniform DD on hardware gave 1.4-3.2x,
 2.0x on average; "protect the rest" is design intent, not a
 measured lifetime; see the experiment's 2026-07-05 label note). On the
 Heisenberg chain equal noise on

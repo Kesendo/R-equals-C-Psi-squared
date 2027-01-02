@@ -377,8 +377,8 @@ through a network. What that literature does with dephasing rates, and
 for what target, is in the
 [Literature Review](LITERATURE_REVIEW.md#environment-assisted-quantum-transport-enaqt).
 Our concentrator formula (Section 8) puts a chain's dephasing budget on
-one edge and reaches 139-360× in peak created Sum-MI against a V-shaped
-profile in the ε→0 simulation ideal at N = 5-9; on hardware, selective
+one edge and creates a higher peak Sum-MI than a V-shaped
+profile in the ε→0 simulation ideal at N = 5-9 ([what the ratio to the V-shape depends on](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)); on hardware, selective
 against uniform DD gave 1.4-3.2×.
 
 See: [KMS Detailed Balance](../docs/KMS_DETAILED_BALANCE.md),
@@ -416,8 +416,8 @@ every reader will eventually ask: what can you actually *do* with this?
 
 The answer: asking how a chain responds to the dephasing rate of each single
 site opens an optimization landscape that we had not seen before, and
-navigating it raises the peak mutual information the chain creates by
-139-360× over a V-shaped profile in simulation.
+navigating it raises the peak mutual information the chain creates
+above that of a V-shaped profile in simulation.
 
 **The γ-profile diagnostic (March 22).** For five qubits started in |+⟩⁵, at one operating point,
 the observable Jacobian with respect to five local dephasing rates has full
@@ -435,7 +435,7 @@ observables read at t = 5 against the five site rates, gave five patterns. The
 strongest, nearly uniform, creates almost nothing; the second (edge-hot,
 center-cold), run as a profile, creates 10× the Sum-MI of the hand-designed
 V-shape at t = 5. Numerical optimization (Nelder-Mead and
-Differential Evolution, two standard derivative-free optimizers) then broke the SVD symmetry and found 60-100×
+Differential Evolution, two standard derivative-free optimizers) then broke the SVD symmetry
 by concentrating noise asymmetrically. Finally, analytical testing of the
 optimizer's convergence direction revealed a trivially simple closed-form
 rule:
@@ -452,16 +452,16 @@ two neighbors - sacrificing it cuts the chain in half.
 
 C#-validated results (RK4 propagation):
 
-| N | Formula vs V-shape | Formula vs DE optimizer | Compute time |
-|---|-------------------|----------------------|-------------|
-| 5 | 360× | - | 1 second |
-| 7 | 180× | +80% (in 3s vs 90 min) | 3 seconds |
-| 9 | 139× | - | 30 seconds |
+| N | Peak Sum-MI, formula (bits) | Compute time |
+|---|----------------------------|-------------|
+| 5 | 0.230 | 1 second |
+| 7 | 0.434 | 3 seconds |
+| 9 | 0.658 | 30 seconds |
 
-Against the V-shaped profile the formula reaches 139-360× (peak created
-Sum-MI in the ε→0 simulation ideal at N = 5-9, falling to 68× by N = 15;
-on hardware, selective against uniform DD gave 1.4-3.2×). These are not
-gains over the ENAQT literature, whose figures are different quantities
+These are simulation values from |+⟩⊗N at ε=0.0001 (N = 7: ε=0). The V-shaped profile creates less ([what the ratio to the V-shape depends on](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)).
+The Differential Evolution run stopped at 0.240 at N = 7; the formula's
+profile lay outside that run's search box ([the optimizers and the formula](../experiments/gamma/RESONANT_RETURN.md#the-optimizers-and-the-formula)).
+On hardware, selective against uniform DD gave 1.4-3.2×. None of these is a gain over the ENAQT literature, whose figures are different quantities
 ([Literature Review](LITERATURE_REVIEW.md#environment-assisted-quantum-transport-enaqt)).
 
 The discovery path went through that SVD: among its patterns was a profile far
@@ -516,7 +516,7 @@ measurement on the proposed substrate.
     legacy `1/144` greedy spectral count is not retained; F121's partial and
     non-product higher-dimensional mirrors are not excluded
 19. Π² = X^N parity: genuine conserved Z2 symmetry of the Liouvillian
-20. Concentrator formula: 139-360× in peak created Sum-MI over a V-shaped profile at N = 5-9 in simulation, via spatial dephasing optimization (Section 8)
+20. Concentrator formula: a higher peak created Sum-MI than a V-shaped profile at N = 5-9 in simulation, via spatial dephasing optimization (Section 8)
 21. V-Effect: specified coupling and frequency-bin protocols change their
     finite counts; the numbers are not model-independent created modes or a
     cross-level mechanism. See [V-Effect Palindrome](../experiments/mirror/V_EFFECT_PALINDROME.md).
@@ -550,13 +550,13 @@ science happens.
 These are the things we know we have not done, stated plainly so
 nobody has to guess.
 
-- Palindrome tested N=2 through N=9 (N=9 on the chain only). Concentrator formula compared against the V-shape for odd N = 5 to 15 (C# RK4); its factor falls, not monotonically, from 360× to 68× over that range, and nothing beyond N = 15 is computed.
+- Palindrome tested N=2 through N=9 (N=9 on the chain only). Concentrator formula compared against the V-shape for odd N = 5 to 15 (C# RK4); read every 0.5 time units, the ratio of the formula's peak to the V-shape's falls from N = 5 to N = 15 with one rise at N = 13, and nothing beyond N = 15 is computed.
 - The eigenvalue pairing itself has not been read off hardware; what has
   been read is listed in `fw.Confirmations` (one to eight qubits).
 - Sonar effect verified in simulation only, not on IBM hardware.
 - The palindrome alone does not improve transfer fidelity (identical for
-  qubits and qutrits). Nor is the concentrator formula (139-360× in
-  simulation) a use of it: the response matrix that led there holds ordinary
+  qubits and qutrits). Nor is the concentrator formula
+  a use of it: the response matrix that led there holds ordinary
   observables, and the optimization after it reads Sum-MI.
 - Π's centered-generator identity and Pauli-class exchange are algebraic. A
   physical time reversal, opposite spatial propagation, and a standing-wave
@@ -595,7 +595,7 @@ nobody has to guess.
 
 4. **Operational value.** The palindrome itself has brought no engineering
    gain so far. It does not improve transfer fidelity, and the concentrator
-   formula (139-360× the peak created Sum-MI of a V-shaped profile in
+   formula (a higher peak created Sum-MI than a V-shaped profile in
    simulation, via spatial dephasing optimization) was found by reading
    observables. Remaining: error correction
    protocols, decoherence-free subspace engineering, steady-state properties.
@@ -622,9 +622,9 @@ Key milestones:
   carbon valence-slot 4/8; that cross-level identification remains analogy,
   not what the equation proves.
 - March 24: The concentrator formula. SVD of the response
-  matrix (10×) led to numerical optimization (100×) led to a closed-form
-  rule: all noise on one edge, protect the rest. 139-360× vs V-shape
-  in simulation. The engineering payoff.
+  matrix led to numerical optimization,
+  which led to a closed-form
+  rule: all noise on one edge, protect the rest.
 
 ---
 

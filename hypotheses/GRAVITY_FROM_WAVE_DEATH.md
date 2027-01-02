@@ -126,9 +126,9 @@ unit J, the profile depended on the probe: [4.71, 5.39, 5.27, 5.00,
 [1.75, 1.91, 2.87, 3.24, 3.21] for dickepair:1, where it is. The
 details are in "Computational test results" below.
 
-Separately, the information throughput across the chain also benefits from the sacrifice profile: [Resonant Return](../experiments/gamma/RESONANT_RETURN.md) Test 8 reports Peak Sum-MI for |+⟩^N at N=5 is 360× higher under sacrifice-zone γ than under a V-shape baseline. Scaling: N=5: 360×, N=7: 180×, N=9: 139×, N=11: 91× (clean ratio at [Receiver vs Gamma Sacrifice](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md) line 13). This is a different observable from t_cross.
+Separately, the information throughput across the chain also benefits from the sacrifice profile: [Resonant Return](../experiments/gamma/RESONANT_RETURN.md) Test 8 reports Peak Sum-MI for |+⟩^N of 0.230, 0.434, 0.658 bits at N=5, 7, 9 under sacrifice-zone γ (ε=0.0001, N=7 at ε=0), more than under a V-shape baseline ([by how much depends on how the peak is read and on the V-shape's sum and step](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)). This is a different observable from t_cross.
 
-Source: [Resonant Return](../experiments/gamma/RESONANT_RETURN.md), [Receiver vs Gamma Sacrifice](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md), [Analytical Formulas](../docs/ANALYTICAL_FORMULAS.md) (F14, F25, F27), [Zero Is the Mirror](ZERO_IS_THE_MIRROR.md).
+Source: [Resonant Return](../experiments/gamma/RESONANT_RETURN.md), [Analytical Formulas](../docs/ANALYTICAL_FORMULAS.md) (F14, F25, F27), [Zero Is the Mirror](ZERO_IS_THE_MIRROR.md).
 
 <!-- F14-INTERPRETIVE -->
 
@@ -282,10 +282,10 @@ upward.
 
 ### The sacrifice zone connection
 
-*Terminology note: "Sacrifice zone" is a legacy name from [Resonant Return](../experiments/gamma/RESONANT_RETURN.md) (March 2026). Subsequent work showed nothing is actually sacrificed: the edge qubit acts as an impedance-matched entrance pupil that couples external γ into a cavity mode ([Concentrator Optics](../experiments/dynamics/CONCENTRATOR_OPTICS.md), April 4), and the optimal profile is best understood as a controlled symmetry break that splits a degenerate Liouvillian cluster and creates one slow eigenmode ([Concentrator Geometry](../experiments/dynamics/CONCENTRATOR_GEOMETRY.md), April 9-10). The 360× figure compares two γ-profiles on one start, |+⟩^N; under uniform γ₀ a better receiver beats it without any γ-profile engineering ([Receiver vs Gamma Sacrifice](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md), April 23). The wave-death argument below does not depend on which framing is used: only that some γ-concentration mechanism produces a position-dependent decoherence rate.*
+*Terminology note: "Sacrifice zone" is a legacy name from [Resonant Return](../experiments/gamma/RESONANT_RETURN.md) (March 2026). Subsequent work showed nothing is actually sacrificed: the edge qubit acts as an impedance-matched entrance pupil that couples external γ into a cavity mode ([Concentrator Optics](../experiments/dynamics/CONCENTRATOR_OPTICS.md), April 4), and the optimal profile is best understood as a controlled symmetry break that splits a degenerate Liouvillian cluster and creates one slow eigenmode ([Concentrator Geometry](../experiments/dynamics/CONCENTRATOR_GEOMETRY.md), April 9-10). The sacrifice-zone comparison is between two γ-profiles on one start, |+⟩^N ([what its ratio to the V-shape depends on](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)); under uniform γ₀ a better receiver beats the sacrifice-zone profile without any γ-profile engineering ([Receiver vs Gamma Sacrifice](../experiments/gamma/RECEIVER_VS_GAMMA_SACRIFICE.md), April 23). The wave-death argument below does not depend on which framing is used: only that some γ-concentration mechanism produces a position-dependent decoherence rate.*
 
-The sacrifice zone (high γ at one edge, low γ elsewhere) creates 360×
-the peak neighbour MI of a V-shaped profile at N=5, in simulation. The edge
+The sacrifice zone (high γ at one edge, low γ elsewhere) creates more
+peak neighbour MI than a V-shaped profile at N=5, in simulation. The edge
 absorbs waves. The interior is protected. In this picture it is not
 an engineering trick but the natural shape of mass accumulation:
 

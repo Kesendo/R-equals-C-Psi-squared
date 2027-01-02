@@ -251,11 +251,11 @@ For the full discovery story, see
 | Term | Definition |
 |------|------------|
 | **Concentrator** (formerly "sacrifice zone") | A specified edge-heavy Z-dephasing profile tested for peak created Sum-MI under a fixed total-noise budget. It is not a profile-independent optimum and does not imply that the edge carries no relevant information. |
-| **Concentrator formula** | `gamma_edge = N*gamma_base − (N−1)*epsilon`, `gamma_other = epsilon`. This parameterizes the edge-heavy profile; its advantage belongs to the stated chain, objective, and epsilon-floor comparison. |
+| **Concentrator formula** | `gamma_edge = N*gamma_base − (N−1)*epsilon`, `gamma_other = epsilon`. This parameterizes the edge-heavy profile; its advantage belongs to the stated chain, start \|+⟩⊗N, objective, and epsilon-floor comparison. |
 | **V-shape profile** | Hand-designed dephasing profile with edges higher than center (e.g., [0.070, 0.060, 0.050, 0.060, 0.070]). Baseline for comparison. |
 | **ENAQT** | Environment-Assisted Quantum Transport: the literature on transport that dephasing assists, entered here through Plenio & Huelga (2008). What it does with dephasing rates, and for what target: [Literature Review](LITERATURE_REVIEW.md#environment-assisted-quantum-transport-enaqt). |
 | **Sum-MI** | Sum of mutual information between all adjacent qubit pairs. The observable used to evaluate dephasing profile quality in the Resonant Return experiments. |
-| **DE optimizer** | Differential Evolution global optimizer. Found 100x (N=7) in 90 minutes. The formula found 180x in 3 seconds. |
+| **DE optimizer** | Differential Evolution global optimizer. Its run stopped at a peak Sum-MI of 0.240 bits at N=7 in simulation; the formula's profile at ε=0, which lay outside that run's search box, creates 0.434 ([the optimizers and the formula](../experiments/gamma/RESONANT_RETURN.md#the-optimizers-and-the-formula)). |
 
 **In plain language:**
 
@@ -596,8 +596,8 @@ the two-gate architecture originates in
 
 ## Boundary values
 
-These are specific numbers that appear repeatedly across the project.
-They are not arbitrary; each one comes from the mathematics.
+These are specific numbers that
+appear repeatedly across the project.
 
 | Value | Source |
 |-------|--------|
@@ -611,9 +611,9 @@ They are not arbitrary; each one comes from the mathematics.
 | **0.886** | Average fidelity of the three-qubit QST star (star topology, J_SB/J_SA = 2:1, γ = 0.05, hub and receiver waiting in \|0⟩). |
 | **0.036/γ** | Crossing time t_cross for the Hamiltonian-dead Bell+ trajectory under equal local Z-dephasing **in the fixed Wootters-concurrence readout/book**. Gamma is swept with that trajectory fixed, not across arbitrary states, channels, Hamiltonians, or spatial profiles. Exact there: K = ln(4/3)/8 = 0.03596 (write 0.03596 when the word "exact" is attached; 0.036 is the rounded label). Three K coexist for this one state and channel, and the discriminator is WHICH C: C = Wootters concurrence gives 0.03596; C = purity, the framework's own CΨ = f(1+f²)/6, gives K = 0.03735 ([F25](ANALYTICAL_FORMULAS.md), Tier 1 proven, and the t\* = 0.747 cockpit landing); the February tool's feedback model on the concurrence book gives 0.0387, historically quoted as 0.039. See [the two-book crossing taxonomy](../experiments/crossing/CROSSING_TAXONOMY.md). |
 | **0.976** | Correlation between mixed XY Pauli weight and a right-eigenvector XOR coordinate (N≥3); retired: among the structured states behind it only GHZ has nonzero mixed-XY weight, so one point carries it. |
-| **360×** | Concentrator formula vs V-shape at N=5 (peak created Sum-MI, a transport metric, ε→0 sim; C# RK4 validated; selective over uniform DD on hardware: 1.4-3.2×, a different comparison). |
-| **180×** | Concentrator formula vs V-shape at N=7 (same transport metric). |
-| **139×** | Concentrator formula vs V-shape at N=9 (same transport metric; the factor declines to 68× by N=15). |
+| **360×** | Concentrator formula vs V-shape at N=5 (peak created Sum-MI, a transport metric; simulation with ε=0.0001, both peaks read every 0.5 time units; C# RK4 validated; selective over uniform DD on hardware: 1.4-3.2×, a different comparison). The ratio moves with the reading grid and with the V-shape's sum and step: [what the ratio to the V-shape depends on](../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on). |
+| **180×** | Concentrator formula vs V-shape at N=7 (same transport metric and reading; ε=0, and 179× with ε=0.0001). |
+| **139×** | Concentrator formula vs V-shape at N=9 (same transport metric and reading, ε=0.0001; 68× at N=15). |
 | **15.45 bits** | Local linearized Gaussian-channel diagnostic at one `N=5` operating point, for rate changes of 0.02 per site and an assumed 1% feature noise. It is conditional on the selected features, power constraint and linearization; it is not demonstrated global capacity or arbitrary-profile recovery. The directly tested noiseless alphabet has four profiles. |
 
 ---

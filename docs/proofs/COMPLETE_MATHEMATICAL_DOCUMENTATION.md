@@ -262,14 +262,14 @@ at t = 5 against the site rates, gives a pattern for each direction the chain
 answers. The strongest, nearly uniform, creates almost nothing; the second, run
 as a profile, creates 6-10x the V-shape's Sum-MI at t = 5 (6.3x at N=3 and
 10.2x at N=5, edge-hot and center-cold; 8.5x at N=7, antisymmetric). Numerical optimization then broke the SVD symmetry, revealing
-an asymmetric "sacrifice zone" pattern (100x). Analytical testing of
+an asymmetric "sacrifice zone" pattern. Analytical testing of
 this pattern converged to a trivially simple formula: concentrate ALL
 noise on one edge qubit, protect the rest. The formula
-gamma_edge = N*gamma_base - (N-1)*epsilon, gamma_other = epsilon (with epsilon -> 0)
-beats the DE optimizer by 80% and computes in 3 seconds instead of 90
-minutes. C#-validated results: 360x vs V-shape (N=5), 180x (N=7), 139x
-(N=9). These factors are peak created summed nearest-neighbour MI, a
-TRANSPORT metric in the ε→0 simulation ideal; on hardware, selective against
+gamma_edge = N*gamma_base - (N-1)*epsilon, gamma_other = epsilon (epsilon = 0.0001; at N=7 epsilon = 0)
+creates from |+⟩⊗N a peak Sum-MI of 0.230 bits (N=5), 0.434 (N=7), 0.658 (N=9), C#-validated. The Differential Evolution run stopped at 0.240 at N=7; the
+formula's profile lay outside that run's search box ([the optimizers and the formula](../../experiments/gamma/RESONANT_RETURN.md#the-optimizers-and-the-formula)).
+The V-shape creates less ([what the ratio to the V-shape depends on](../../experiments/gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)).
+The formula's values are peak created summed nearest-neighbour MI, a TRANSPORT metric in simulation; on hardware, selective against
 uniform DD gave 1.4-3.2× (status line and label note in [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md)).
 Edge sacrifice beats center sacrifice by 2.2x because edge qubits have
 minimal connectivity (one neighbor vs two).
@@ -511,16 +511,16 @@ See: [Mathematical Connections](../MATHEMATICAL_CONNECTIONS.md),
 | Product states crossing on ring | 150/256 (59%) | [Orphaned Results](../../experiments/crossing/ORPHANED_RESULTS.md) |
 | Born rule Hamiltonian dominance | ~97% | [Born Rule Mirror](../../experiments/foundations/BORN_RULE_MIRROR.md) |
 | SVD mode 2 vs V-shape (N=5) | 10.2x | [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md) |
-| DE optimizer vs V-shape (N=7) | 100x | [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md) |
-| **Formula vs V-shape (N=5)** | **360x** | [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md) |
-| **Formula vs V-shape (N=7)** | **180x** | [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md) |
-| **Formula vs V-shape (N=9)** | **139x** | [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md) |
+| DE optimizer, peak Sum-MI (N=7) | 0.240 bits | [The optimizers and the formula](../../experiments/gamma/RESONANT_RETURN.md#the-optimizers-and-the-formula) |
+| **Formula, peak Sum-MI (N=5)** | **0.230 bits** | [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md) |
+| **Formula, peak Sum-MI (N=7)** | **0.434 bits** | [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md) |
+| **Formula, peak Sum-MI (N=9)** | **0.658 bits** | [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md) |
 | C# RK4 speedup vs Python expm (N=7) | 5,900x | [RCPsiSquared.Propagate](../../compute/RCPsiSquared.Propagate/) |
 | GHZ analytical match | max delta = 2.08e-17 | [proof_roadmap_close.py](../../simulations/proof_roadmap_close.py) |
 
-The optimizer and formula factors (100x through 360x) are peak created
-summed nearest-neighbour MI, a transport metric, the formula's in the ε→0
-simulation ideal; the 10.2x is the same sum read at t = 5;
+The optimizer and formula values are peak created
+summed nearest-neighbour MI from the start |+⟩⊗N, a transport metric, the formula's at
+ε=0.0001 (N=7: ε=0); the 10.2x is a ratio of the same sum read at t = 5;
 on hardware, selective against uniform DD gave 1.4-3.2× (status line and label note in [Resonant Return](../../experiments/gamma/RESONANT_RETURN.md)).
 
 ---

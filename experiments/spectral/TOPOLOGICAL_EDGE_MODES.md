@@ -305,7 +305,7 @@ The sacrifice zone formula (gamma_edge = N*gamma_base - (N-1)*epsilon)
 is NOT a topological phase boundary condition. It is the noise profile
 that maximizes the GEOMETRIC advantage: concentrate noise where
 edge-heavy modes live, protect where center-heavy modes live. The
-360x improvement at N=5 comes from the standing wave structure of the
+improvement over a V-shaped profile at N=5 ([what the ratio to the V-shape depends on](../gamma/RESONANT_RETURN.md#what-the-ratio-to-the-v-shape-depends-on)) comes from the standing wave structure of the
 chain, not from a topological invariant.
 
 ---
